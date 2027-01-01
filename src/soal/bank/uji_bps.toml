@@ -1,0 +1,844 @@
+# 80 soal uji (BPS).
+# Diusulkan AI. Status pemeriksaan manusia ada di pemeriksaan.json.
+
+[[soal]]
+id = "UP01"
+keluarga = "nilai_penduduk"
+jenis = "biasa"
+tanya_id = "Berapa ribu jiwa jumlah penduduk Provinsi Jawa Barat pada 2025?"
+tanya_en = "What was the population of West Java (Jawa Barat) Province in 2025, in thousands?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'JAWA BARAT' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'JAWA BARAT') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025"
+
+[[soal]]
+id = "UP02"
+keluarga = "nilai_penduduk"
+jenis = "biasa"
+tanya_id = "Berapa ribu jiwa jumlah penduduk Provinsi Bali pada 2023?"
+tanya_en = "What was the population of Bali Province in 2023, in thousands?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'BALI' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2023"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BALI') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2023"
+
+[[soal]]
+id = "UP03"
+keluarga = "nilai_apm"
+jenis = "biasa"
+tanya_id = "Berapa angka partisipasi murni SMP di Gorontalo pada 2024?"
+tanya_en = "What was the net enrollment rate for junior secondary school (SMP) in Gorontalo in 2024?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'GORONTALO' AND i.kode = 'apm_smp' AND f.tahun = 2024"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'GORONTALO') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_smp') AND tahun = 2024"
+
+[[soal]]
+id = "UP04"
+keluarga = "nilai_apm"
+jenis = "biasa"
+tanya_id = "Berapa angka partisipasi murni jenjang SMA/SMK di DI Yogyakarta pada 2025?"
+tanya_en = "What was the net enrollment rate for senior secondary school (SMA/SMK) in DI Yogyakarta in 2025?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'DI YOGYAKARTA' AND i.kode = 'apm_sm' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'DI YOGYAKARTA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_sm') AND tahun = 2025"
+
+[[soal]]
+id = "UP05"
+keluarga = "nilai_sekolah"
+jenis = "biasa"
+tanya_id = "Berapa tahun rata-rata lama sekolah penduduk 15 tahun ke atas di Provinsi Maluku pada 2025?"
+tanya_en = "What was the mean years of schooling of the population aged 15 and over in Maluku Province in 2025?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'MALUKU' AND i.kode = 'rata_lama_sekolah' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'MALUKU') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2025"
+
+[[soal]]
+id = "UP06"
+keluarga = "nilai_sekolah"
+jenis = "biasa"
+tanya_id = "Berapa tahun harapan lama sekolah di Kota Banda Aceh pada 2025?"
+tanya_en = "What was the expected years of schooling in Banda Aceh City (Kota Banda Aceh) in 2025?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'Kota Banda Aceh' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'Kota Banda Aceh') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025"
+
+[[soal]]
+id = "UP07"
+keluarga = "nilai_kepadatan"
+jenis = "biasa"
+tanya_id = "Berapa jiwa per km2 kepadatan penduduk DKI Jakarta pada 2024?"
+tanya_en = "What was the population density of DKI Jakarta in 2024, in people per km2?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'DKI JAKARTA' AND i.kode = 'kepadatan' AND f.tahun = 2024"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'DKI JAKARTA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'kepadatan') AND tahun = 2024"
+
+[[soal]]
+id = "UP08"
+keluarga = "nilai_miskin"
+jenis = "biasa"
+tanya_id = "Berapa persentase penduduk miskin di Nusa Tenggara Timur pada Maret 2025?"
+tanya_en = "What was the percentage of poor people in Nusa Tenggara Timur in March 2025?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'NUSA TENGGARA TIMUR' AND i.kode = 'miskin_maret' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'NUSA TENGGARA TIMUR') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025"
+
+[[soal]]
+id = "UP09"
+keluarga = "nilai_miskin"
+jenis = "biasa"
+tanya_id = "Berapa persentase penduduk miskin di Provinsi Riau pada September 2025?"
+tanya_en = "What was the percentage of poor people in Riau Province in September 2025?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'RIAU' AND i.kode = 'miskin_september' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'RIAU') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_september') AND tahun = 2025"
+
+[[soal]]
+id = "UP10"
+keluarga = "hitung_wilayah"
+jenis = "biasa"
+tanya_id = "Ada berapa provinsi di database?"
+tanya_en = "How many provinces are in the database?"
+[[soal.kunci]]
+sql = "SELECT count(*) FROM dim_wilayah WHERE tingkat = 'provinsi'"
+pembanding = "SELECT count(DISTINCT provinsi_id) FROM dim_wilayah WHERE tingkat = 'kabupaten_kota'"
+
+[[soal]]
+id = "UP11"
+keluarga = "hitung_wilayah"
+jenis = "biasa"
+tanya_id = "Ada berapa kabupaten dan kota di database?"
+tanya_en = "How many regencies and cities are in the database?"
+[[soal.kunci]]
+sql = "SELECT count(*) FROM dim_wilayah WHERE tingkat = 'kabupaten_kota'"
+pembanding = "SELECT count(provinsi_id) FROM dim_wilayah"
+
+[[soal]]
+id = "UP12"
+keluarga = "kab_per_provinsi"
+jenis = "biasa"
+tanya_id = "Berapa jumlah kabupaten/kota di setiap provinsi yang namanya diawali 'Kalimantan'?"
+tanya_en = "How many regencies/cities are there in each province whose name starts with 'Kalimantan'?"
+[[soal.kunci]]
+sql = "SELECT p.nama, count(*) FROM dim_wilayah k JOIN dim_wilayah p ON p.wilayah_id = k.provinsi_id WHERE p.nama LIKE 'KALIMANTAN%' GROUP BY p.nama"
+pembanding = "SELECT p.nama, (SELECT count(*) FROM dim_wilayah k WHERE k.provinsi_id = p.wilayah_id) FROM dim_wilayah p WHERE p.tingkat = 'provinsi' AND left(p.nama, 10) = 'KALIMANTAN'"
+
+[[soal]]
+id = "UP13"
+keluarga = "kab_per_provinsi"
+jenis = "biasa"
+tanya_id = "Provinsi mana yang punya kabupaten/kota paling banyak?"
+tanya_en = "Which province has the most regencies/cities?"
+[[soal.kunci]]
+sql = "SELECT p.nama FROM dim_wilayah k JOIN dim_wilayah p ON p.wilayah_id = k.provinsi_id GROUP BY p.nama ORDER BY count(*) DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT provinsi_id, count(*) n FROM dim_wilayah WHERE provinsi_id IS NOT NULL GROUP BY 1) SELECT nama FROM dim_wilayah JOIN a ON a.provinsi_id = wilayah_id WHERE n = (SELECT max(n) FROM a)"
+
+[[soal]]
+id = "UP14"
+keluarga = "ekstrem_hls_kab"
+jenis = "biasa"
+tanya_id = "Kabupaten/kota mana yang harapan lama sekolahnya paling rendah pada 2025?"
+tanya_en = "Which regency/city had the lowest expected years of schooling in 2025?"
+[[soal.kunci]]
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'kabupaten_kota' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2025 ORDER BY f.nilai LIMIT 1"
+pembanding = "WITH a AS (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'kabupaten_kota')) SELECT nama FROM a JOIN dim_wilayah USING (wilayah_id) WHERE nilai = (SELECT min(nilai) FROM a)"
+
+[[soal]]
+id = "UP15"
+keluarga = "ekstrem_hls_kab"
+jenis = "biasa"
+urut = true
+tanya_id = "Sebutkan 3 kabupaten/kota dengan harapan lama sekolah tertinggi pada 2024, urutkan dari yang tertinggi."
+tanya_en = "List the 3 regencies/cities with the highest expected years of schooling in 2024, ordered from highest to lowest."
+[[soal.kunci]]
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'kabupaten_kota' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2024 ORDER BY f.nilai DESC LIMIT 3"
+pembanding = "SELECT nama FROM (SELECT wilayah_id, rank() OVER (ORDER BY nilai DESC) r FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2024 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'kabupaten_kota')) a) x JOIN dim_wilayah USING (wilayah_id) WHERE r <= 3 ORDER BY r"
+
+[[soal]]
+id = "UP16"
+keluarga = "ekstrem_rls"
+jenis = "biasa"
+tanya_id = "Provinsi mana yang rata-rata lama sekolahnya paling tinggi pada 2025?"
+tanya_en = "Which province had the highest mean years of schooling in 2025?"
+[[soal.kunci]]
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'rata_lama_sekolah' AND f.tahun = 2025 ORDER BY f.nilai DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) SELECT nama FROM a JOIN dim_wilayah USING (wilayah_id) WHERE nilai = (SELECT max(nilai) FROM a)"
+
+[[soal]]
+id = "UP17"
+keluarga = "tren_miskin"
+jenis = "biasa"
+tanya_id = "Berapa poin persen penurunan persentase penduduk miskin nasional dari Maret 2023 ke Maret 2025?"
+tanya_en = "By how many percentage points did the national poverty rate fall from March 2023 to March 2025?"
+[[soal.kunci]]
+sql = "SELECT max(f.nilai) FILTER (WHERE f.tahun = 2023) - max(f.nilai) FILTER (WHERE f.tahun = 2025) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'nasional' AND i.kode = 'miskin_maret'"
+pembanding = "SELECT (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2023) - (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025)"
+
+[[soal]]
+id = "UP18"
+keluarga = "tren_miskin"
+jenis = "biasa"
+tanya_id = "Provinsi mana saja yang persentase penduduk miskinnya naik dari Maret 2024 ke Maret 2025?"
+tanya_en = "Which provinces saw their poverty rate rise from March 2024 to March 2025?"
+[[soal.kunci]]
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'miskin_maret' GROUP BY w.nama HAVING max(f.nilai) FILTER (WHERE f.tahun = 2025) > max(f.nilai) FILTER (WHERE f.tahun = 2024)"
+pembanding = "SELECT w.nama FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2024 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) b USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) WHERE b.nilai > a.nilai"
+
+[[soal]]
+id = "UP19"
+keluarga = "ambang_miskin"
+jenis = "biasa"
+tanya_id = "Ada berapa provinsi yang persentase penduduk miskinnya di bawah 5 persen pada Maret 2025?"
+tanya_en = "How many provinces had a poverty rate below 5 percent in March 2025?"
+[[soal.kunci]]
+sql = "SELECT count(*) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'miskin_maret' AND f.tahun = 2025 AND f.nilai < 5"
+pembanding = "SELECT sum((nilai < 5)::int) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a"
+
+[[soal]]
+id = "UP20"
+keluarga = "celah_sekolah"
+jenis = "biasa"
+tanya_id = "Berapa tahun selisih harapan lama sekolah dan rata-rata lama sekolah di DKI Jakarta pada 2025?"
+tanya_en = "What was the gap, in years, between expected years of schooling and mean years of schooling in DKI Jakarta in 2025?"
+[[soal.kunci]]
+sql = "SELECT max(f.nilai) FILTER (WHERE i.kode = 'harapan_lama_sekolah') - max(f.nilai) FILTER (WHERE i.kode = 'rata_lama_sekolah') FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'DKI JAKARTA' AND f.tahun = 2025"
+pembanding = "SELECT (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'DKI JAKARTA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025) - (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'DKI JAKARTA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2025)"
+
+[[soal]]
+id = "UP21"
+keluarga = "daftar_indikator"
+jenis = "biasa"
+tanya_id = "Ada berapa indikator yang satuannya persen?"
+tanya_en = "How many indicators are measured in percent?"
+[[soal.kunci]]
+sql = "SELECT count(*) FROM dim_indikator WHERE satuan = 'persen'"
+pembanding = "SELECT (SELECT count(*) FROM dim_indikator) - (SELECT count(*) FROM dim_indikator WHERE satuan <> 'persen')"
+
+[[soal]]
+id = "UP22"
+keluarga = "daftar_indikator"
+jenis = "biasa"
+tanya_id = "Apa satuan indikator kepadatan penduduk?"
+tanya_en = "What is the unit of the population density indicator?"
+[[soal.kunci]]
+sql = "SELECT satuan FROM dim_indikator WHERE kode = 'kepadatan'"
+pembanding = "SELECT satuan FROM dim_indikator WHERE nama ILIKE 'kepadatan%'"
+
+[[soal]]
+id = "UP23"
+keluarga = "papua_mekar"
+jenis = "waktu"
+tanya_id = "Berapa ribu jiwa total penduduk di wilayah yang pada 2023 masih tercatat sebagai Provinsi Papua dan Papua Barat, menurut data 2025?"
+tanya_en = "According to 2025 data, what is the total population, in thousands, of the area that was still recorded in 2023 as the provinces of Papua and Papua Barat?"
+[[soal.kunci]]
+sql = "SELECT sum(f.nilai) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025 AND w.nama LIKE 'PAPUA%'"
+pembanding = "SELECT sum(nilai) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a WHERE wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE nama IN ('PAPUA', 'PAPUA BARAT', 'PAPUA BARAT DAYA', 'PAPUA PEGUNUNGAN', 'PAPUA SELATAN', 'PAPUA TENGAH'))"
+
+[[soal]]
+id = "UP24"
+keluarga = "papua_mekar"
+jenis = "waktu"
+tanya_id = "Kalau semua provinsi di Tanah Papua digabung agar pemekaran tidak memengaruhi hasil, berapa persen pertumbuhan penduduknya dari 2023 ke 2025?"
+tanya_en = "If all provinces in the Papua region are combined so that the provincial split does not affect the result, by what percentage did the population grow from 2023 to 2025?"
+[[soal.kunci]]
+sql = "SELECT 100 * (sum(f.nilai) FILTER (WHERE f.tahun = 2025) / sum(f.nilai) FILTER (WHERE f.tahun = 2023) - 1) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'jumlah_penduduk' AND w.nama LIKE 'PAPUA%'"
+pembanding = "WITH a AS (SELECT tahun, sum(nilai) t FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi' AND strpos(nama, 'PAPUA') = 1) GROUP BY tahun) SELECT 100 * (b.t - a.t) / a.t FROM a, a b WHERE a.tahun = 2023 AND b.tahun = 2025"
+
+[[soal]]
+id = "UP25"
+keluarga = "tahun_terbaru"
+jenis = "waktu"
+tanya_id = "Berapa angka partisipasi murni SD nasional pada tahun terbaru yang tersedia?"
+tanya_en = "What is the national net enrollment rate for primary school (SD) in the most recent year available?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'nasional' AND i.kode = 'apm_sd' AND f.nilai IS NOT NULL ORDER BY f.tahun DESC LIMIT 1"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_sd') AND tahun = (SELECT max(tahun) FROM fakta_indikator)"
+
+[[soal]]
+id = "UP26"
+keluarga = "tahun_terbaru"
+jenis = "waktu"
+tanya_id = "Berapa persentase penduduk miskin Provinsi Aceh menurut survei paling baru di data?"
+tanya_en = "What is the poverty rate of Aceh Province according to the most recent survey in the data?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'ACEH' AND i.kode IN ('miskin_maret', 'miskin_september') AND f.nilai IS NOT NULL ORDER BY f.tahun DESC, i.kode DESC LIMIT 1"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'ACEH') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_september') AND tahun = 2025"
+
+[[soal]]
+id = "UP27"
+keluarga = "urutan_survei"
+jenis = "waktu"
+tanya_id = "Berapa poin persen penurunan persentase penduduk miskin nasional antara survei Maret 2025 dan survei tepat sebelumnya?"
+tanya_en = "By how many percentage points did the national poverty rate fall between the March 2025 survey and the survey immediately before it?"
+[[soal.kunci]]
+sql = "SELECT max(f.nilai) FILTER (WHERE i.kode = 'miskin_september' AND f.tahun = 2024) - max(f.nilai) FILTER (WHERE i.kode = 'miskin_maret' AND f.tahun = 2025) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'nasional'"
+pembanding = "WITH a AS (SELECT f.tahun * 100 + CASE i.kode WHEN 'miskin_maret' THEN 3 ELSE 9 END t, f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'INDONESIA' AND i.kode LIKE 'miskin%' AND f.nilai IS NOT NULL), b AS (SELECT t, lag(nilai) OVER (ORDER BY t) - nilai AS turun FROM a) SELECT turun FROM b WHERE t = 202503"
+
+[[soal]]
+id = "UP28"
+keluarga = "pertumbuhan_majemuk"
+jenis = "waktu"
+tanya_id = "Berapa persen rata-rata pertumbuhan penduduk Indonesia per tahun (majemuk) dari 2023 ke 2025?"
+tanya_en = "What was the compound annual growth rate, in percent, of Indonesia's population from 2023 to 2025?"
+[[soal.kunci]]
+sql = "SELECT 100 * (sqrt((SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025) / (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2023)) - 1)"
+pembanding = "SELECT 100 * (exp((ln(max(f.nilai) FILTER (WHERE f.tahun = 2025)) - ln(max(f.nilai) FILTER (WHERE f.tahun = 2023))) / 2) - 1) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'nasional' AND i.kode = 'jumlah_penduduk'"
+
+[[soal]]
+id = "UP29"
+keluarga = "kosong_miskin"
+jenis = "kosong"
+tanya_id = "Provinsi mana saja yang tidak punya angka kemiskinan Maret 2023?"
+tanya_en = "Which provinces have no poverty figure for March 2023?"
+[[soal.kunci]]
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'miskin_maret' AND f.tahun = 2023 AND f.nilai IS NULL"
+pembanding = "SELECT nama FROM dim_wilayah WHERE tingkat = 'provinsi' AND wilayah_id NOT IN (SELECT wilayah_id FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2023 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a)"
+
+[[soal]]
+id = "UP30"
+keluarga = "kosong_sekolah"
+jenis = "kosong"
+tanya_id = "Ada berapa provinsi yang punya angka harapan lama sekolah untuk tahun 2023?"
+tanya_en = "How many provinces have an expected years of schooling figure for 2023?"
+[[soal.kunci]]
+sql = "SELECT count(f.nilai) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2023"
+pembanding = "SELECT count(*) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2023 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a"
+
+[[soal]]
+id = "UP31"
+keluarga = "peringkat_2023"
+jenis = "kosong"
+urut = true
+tanya_id = "Sebutkan 5 provinsi dengan rata-rata lama sekolah tertinggi pada 2023, urutkan dari yang tertinggi."
+tanya_en = "List the 5 provinces with the highest mean years of schooling in 2023, ordered from highest to lowest."
+[[soal.kunci]]
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'rata_lama_sekolah' AND f.tahun = 2023 ORDER BY f.nilai DESC NULLS LAST LIMIT 5"
+pembanding = "SELECT nama FROM (SELECT wilayah_id, rank() OVER (ORDER BY nilai DESC) r FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2023 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a) x JOIN dim_wilayah USING (wilayah_id) WHERE r <= 5 ORDER BY r"
+
+[[soal]]
+id = "UP32"
+keluarga = "peringkat_2023"
+jenis = "kosong"
+tanya_id = "Provinsi mana yang penduduknya paling padat kedua pada 2023?"
+tanya_en = "Which province had the second-highest population density in 2023?"
+[[soal.kunci]]
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'kepadatan' AND f.tahun = 2023 ORDER BY f.nilai DESC NULLS LAST OFFSET 1 LIMIT 1"
+pembanding = "WITH a AS (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'kepadatan') AND tahun = 2023 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) SELECT nama FROM a JOIN dim_wilayah USING (wilayah_id) WHERE nilai = (SELECT max(nilai) FROM a WHERE nilai < (SELECT max(nilai) FROM a))"
+
+[[soal]]
+id = "UP33"
+keluarga = "kosong_miskin"
+jenis = "kosong"
+tanya_id = "Tahun berapa saja angka kemiskinan September tersedia?"
+tanya_en = "For which years are September poverty figures available?"
+[[soal.kunci]]
+sql = "SELECT DISTINCT f.tahun FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE i.kode = 'miskin_september' AND f.nilai IS NOT NULL"
+pembanding = "SELECT tahun FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_september') GROUP BY tahun HAVING count(nilai) > 0"
+
+[[soal]]
+id = "UP34"
+keluarga = "banding_dua_tahun"
+jenis = "kosong"
+tanya_id = "Dari provinsi yang datanya tersedia di kedua tahun, ada berapa yang penduduknya berkurang dari 2023 ke 2024?"
+tanya_en = "Among provinces with data in both years, how many saw their population decrease from 2023 to 2024?"
+[[soal.kunci]]
+sql = "SELECT count(*) FROM (SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'jumlah_penduduk' GROUP BY w.nama HAVING max(f.nilai) FILTER (WHERE f.tahun = 2024) < max(f.nilai) FILTER (WHERE f.tahun = 2023)) x"
+pembanding = "SELECT count(*) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2023 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2024 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) b USING (wilayah_id) WHERE b.nilai - a.nilai < 0"
+
+[[soal]]
+id = "UP35"
+keluarga = "ganda_nasional"
+jenis = "agregasi"
+tanya_id = "Berapa ribu jiwa total penduduk Indonesia pada 2025?"
+tanya_en = "What was the total population of Indonesia in 2025, in thousands?"
+[[soal.kunci]]
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'INDONESIA' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025"
+pembanding = "SELECT sum(f.nilai) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025"
+
+[[soal]]
+id = "UP36"
+keluarga = "jumlah_regional"
+jenis = "agregasi"
+tanya_id = "Berapa ribu jiwa total penduduk keenam provinsi di Pulau Jawa pada 2025?"
+tanya_en = "What was the total population, in thousands, of the six provinces on the island of Java in 2025?"
+[[soal.kunci]]
+sql = "SELECT sum(f.nilai) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025 AND w.nama IN ('DKI JAKARTA', 'JAWA BARAT', 'JAWA TENGAH', 'DI YOGYAKARTA', 'JAWA TIMUR', 'BANTEN')"
+pembanding = "SELECT sum(nilai) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a WHERE wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE nama ~ '(JAWA|JAKARTA|BANTEN|YOGYAKARTA)')"
+
+[[soal]]
+id = "UP37"
+keluarga = "rata_tertimbang"
+jenis = "agregasi"
+tanya_id = "Berapa persentase penduduk miskin Pulau Jawa secara keseluruhan pada Maret 2025, dihitung dari enam provinsinya dengan bobot jumlah penduduk 2025?"
+tanya_en = "What was the overall poverty rate for the island of Java in March 2025, calculated from its six provinces weighted by 2025 population?"
+[[soal.kunci]]
+sql = "SELECT sum(m.nilai * p.nilai) / sum(p.nilai) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) m JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) p USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) WHERE w.nama IN ('DKI JAKARTA', 'JAWA BARAT', 'JAWA TENGAH', 'DI YOGYAKARTA', 'JAWA TIMUR', 'BANTEN')"
+pembanding = "SELECT 100 * sum(miskin) / sum(jiwa) FROM (SELECT w.nama, max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') jiwa, max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') * max(f.nilai) FILTER (WHERE i.kode = 'miskin_maret') / 100 miskin FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE f.tahun = 2025 AND w.nama IN ('DKI JAKARTA', 'JAWA BARAT', 'JAWA TENGAH', 'DI YOGYAKARTA', 'JAWA TIMUR', 'BANTEN') GROUP BY w.nama) x"
+
+[[soal]]
+id = "UP38"
+keluarga = "rata_tertimbang"
+jenis = "agregasi"
+tanya_id = "Kalau penduduk Bali, NTB, dan NTT digabung, berapa persen yang miskin pada Maret 2025? Pakai jumlah penduduk 2025."
+tanya_en = "If the populations of Bali, NTB, and NTT are combined, what percentage were poor in March 2025? Use 2025 population figures."
+[[soal.kunci]]
+sql = "SELECT sum(m.nilai * p.nilai) / sum(p.nilai) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) m JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) p USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) WHERE w.nama IN ('BALI', 'NUSA TENGGARA BARAT', 'NUSA TENGGARA TIMUR')"
+pembanding = "SELECT 100 * sum(miskin) / sum(jiwa) FROM (SELECT w.nama, max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') jiwa, max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') * max(f.nilai) FILTER (WHERE i.kode = 'miskin_maret') / 100 miskin FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE f.tahun = 2025 AND w.nama IN ('BALI', 'NUSA TENGGARA BARAT', 'NUSA TENGGARA TIMUR') GROUP BY w.nama) x"
+
+[[soal]]
+id = "UP39"
+keluarga = "porsi_penduduk"
+jenis = "agregasi"
+tanya_id = "Berapa persen penduduk Indonesia yang tinggal di Jawa Barat pada 2025?"
+tanya_en = "What percentage of Indonesia's population lived in West Java (Jawa Barat) in 2025?"
+[[soal.kunci]]
+sql = "SELECT 100 * (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'JAWA BARAT') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025) / (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025)"
+pembanding = "SELECT 100 * max(f.nilai) FILTER (WHERE w.nama = 'JAWA BARAT') / sum(f.nilai) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025"
+
+[[soal]]
+id = "UP40"
+keluarga = "porsi_penduduk"
+jenis = "agregasi"
+tanya_id = "Berapa persen penduduk Indonesia yang tinggal di lima provinsi berpenduduk terbanyak pada 2025?"
+tanya_en = "What percentage of Indonesia's population lived in the five most populous provinces in 2025?"
+[[soal.kunci]]
+sql = "SELECT 100 * sum(nilai) / (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025) FROM (SELECT nilai FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a ORDER BY nilai DESC LIMIT 5) x"
+pembanding = "SELECT 100 * sum(nilai) FILTER (WHERE r <= 5) / sum(nilai) FROM (SELECT nilai, rank() OVER (ORDER BY nilai DESC) r FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a) x"
+
+[[soal]]
+id = "UP41"
+keluarga = "penduduk_jiwa"
+jenis = "satuan"
+tanya_id = "Berapa jiwa penduduk Sulawesi Selatan pada 2025?"
+tanya_en = "How many people lived in Sulawesi Selatan in 2025? Give the number of individual people."
+[[soal.kunci]]
+sql = "SELECT 1000 * (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'SULAWESI SELATAN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025)"
+pembanding = "SELECT f.nilai * 1000 FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'SULAWESI SELATAN' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025"
+
+[[soal]]
+id = "UP42"
+keluarga = "penduduk_jiwa"
+jenis = "satuan"
+tanya_id = "Berapa juta jiwa penduduk Indonesia pada 2024?"
+tanya_en = "What was the population of Indonesia in 2024, in millions?"
+[[soal.kunci]]
+sql = "SELECT (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2024) / 1000"
+pembanding = "SELECT sum(f.nilai) / 1000 FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2024"
+
+[[soal]]
+id = "UP43"
+keluarga = "orang_miskin"
+jenis = "satuan"
+tanya_id = "Kira-kira berapa ribu orang miskin di Jawa Timur pada Maret 2025? Pakai jumlah penduduk 2025."
+tanya_en = "Approximately how many thousand poor people were there in Jawa Timur in March 2025? Use the 2025 population."
+[[soal.kunci]]
+sql = "SELECT (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'JAWA TIMUR') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025) * (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'JAWA TIMUR') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025) / 100"
+pembanding = "SELECT max(f.nilai) FILTER (WHERE i.kode = 'miskin_maret') / 100 * max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'JAWA TIMUR' AND f.tahun = 2025"
+
+[[soal]]
+id = "UP44"
+keluarga = "orang_miskin"
+jenis = "satuan"
+tanya_id = "Provinsi mana yang jumlah orang miskinnya paling banyak pada Maret 2025 kalau dihitung dengan penduduk 2025?"
+tanya_en = "Which province had the largest number of poor people in March 2025, calculated using the 2025 population?"
+[[soal.kunci]]
+sql = "SELECT w.nama FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) m JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) p USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) ORDER BY m.nilai * p.nilai DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT w.nama, max(f.nilai) FILTER (WHERE i.kode = 'miskin_maret') * max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') o FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND f.tahun = 2025 GROUP BY 1) SELECT nama FROM a WHERE o = (SELECT max(o) FROM a)"
+
+[[soal]]
+id = "UP45"
+keluarga = "luas_turunan"
+jenis = "satuan"
+tanya_id = "Berapa kira-kira luas Jawa Tengah dalam km2 kalau dihitung dari jumlah penduduk dan kepadatan 2025?"
+tanya_en = "What is the approximate area of Jawa Tengah in km2 when derived from its 2025 population and density?"
+[[soal.kunci]]
+sql = "SELECT 1000 * (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'JAWA TENGAH') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025) / (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'JAWA TENGAH') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'kepadatan') AND tahun = 2025)"
+pembanding = "SELECT max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') / max(f.nilai) FILTER (WHERE i.kode = 'kepadatan') * 1000 FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'JAWA TENGAH' AND f.tahun = 2025"
+
+[[soal]]
+id = "UP46"
+keluarga = "tahun_ke_bulan"
+jenis = "satuan"
+tanya_id = "Berapa bulan rata-rata lama sekolah penduduk Papua Pegunungan pada 2025?"
+tanya_en = "What was the mean length of schooling, in months, of the population of Papua Pegunungan in 2025?"
+[[soal.kunci]]
+sql = "SELECT 12 * (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'PAPUA PEGUNUNGAN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2025)"
+pembanding = "SELECT f.nilai * 12 FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'PAPUA PEGUNUNGAN' AND i.kode = 'rata_lama_sekolah' AND f.tahun = 2025"
+
+[[soal]]
+id = "UP47"
+keluarga = "kab_ke_provinsi"
+jenis = "gabungan"
+tanya_id = "Berapa tahun rata-rata sederhana harapan lama sekolah dari semua kabupaten/kota di Jawa Timur pada 2025?"
+tanya_en = "What is the simple average of expected years of schooling across all regencies/cities in Jawa Timur in 2025?"
+[[soal.kunci]]
+sql = "SELECT avg(f.nilai) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) JOIN dim_wilayah p ON p.wilayah_id = w.provinsi_id WHERE p.nama = 'JAWA TIMUR' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2025"
+pembanding = "SELECT sum(nilai) / count(*) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'kabupaten_kota')) a WHERE wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE provinsi_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'JAWA TIMUR'))"
+
+[[soal]]
+id = "UP48"
+keluarga = "kab_ke_provinsi"
+jenis = "gabungan"
+tanya_id = "Untuk setiap provinsi yang namanya diawali 'Sulawesi', kabupaten/kota mana yang harapan lama sekolahnya tertinggi pada 2025? Tampilkan nama provinsi dan kabupaten/kotanya."
+tanya_en = "For each province whose name starts with 'Sulawesi', which regency/city had the highest expected years of schooling in 2025? Show the province name and the regency/city name."
+[[soal.kunci]]
+sql = "SELECT DISTINCT ON (p.nama) p.nama, w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) JOIN dim_wilayah p ON p.wilayah_id = w.provinsi_id WHERE p.nama LIKE 'SULAWESI%' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2025 ORDER BY p.nama, f.nilai DESC"
+pembanding = "SELECT prov, kab FROM (SELECT p.nama prov, k.nama kab, rank() OVER (PARTITION BY p.wilayah_id ORDER BY a.nilai DESC) r FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'kabupaten_kota')) a JOIN dim_wilayah k USING (wilayah_id) JOIN dim_wilayah p ON p.wilayah_id = k.provinsi_id WHERE p.nama LIKE 'SULAWESI%') x WHERE r = 1"
+
+[[soal]]
+id = "UP49"
+keluarga = "dua_indikator"
+jenis = "gabungan"
+tanya_id = "Provinsi mana saja yang pada 2025 persentase penduduk miskin Maret-nya di atas angka nasional, tetapi rata-rata lama sekolahnya juga di atas angka nasional?"
+tanya_en = "In 2025, which provinces had a March poverty rate above the national figure and also mean years of schooling above the national figure?"
+[[soal.kunci]]
+sql = "SELECT w.nama FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) m JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) r USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) WHERE m.nilai > (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025) AND r.nilai > (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2025)"
+pembanding = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) JOIN fakta_indikator x ON x.indikator_id = f.indikator_id AND x.tahun = f.tahun JOIN dim_wilayah z ON z.wilayah_id = x.wilayah_id AND z.tingkat = 'nasional' WHERE w.tingkat = 'provinsi' AND f.tahun = 2025 AND i.kode IN ('miskin_maret', 'rata_lama_sekolah') AND f.nilai > x.nilai GROUP BY w.nama HAVING count(*) = 2"
+
+[[soal]]
+id = "UP50"
+keluarga = "dua_indikator"
+jenis = "gabungan"
+tanya_id = "Berapa persentase penduduk miskin Maret 2025 di provinsi yang angka partisipasi murni SMA/SMK-nya paling rendah pada 2025?"
+tanya_en = "What was the March 2025 poverty rate in the province with the lowest senior secondary (SMA/SMK) net enrollment rate in 2025?"
+[[soal.kunci]]
+sql = "SELECT m.nilai FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) m JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_sm') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) s USING (wilayah_id) ORDER BY s.nilai LIMIT 1"
+pembanding = "WITH s AS (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_sm') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE i.kode = 'miskin_maret' AND f.tahun = 2025 AND w.wilayah_id = (SELECT wilayah_id FROM s WHERE nilai = (SELECT min(nilai) FROM s))"
+
+[[soal]]
+id = "UP51"
+keluarga = "kab_banding_provinsi"
+jenis = "gabungan"
+tanya_id = "Ada berapa kabupaten/kota yang harapan lama sekolahnya di atas angka provinsinya sendiri pada 2025?"
+tanya_en = "How many regencies/cities had expected years of schooling above their own province's figure in 2025?"
+[[soal.kunci]]
+sql = "SELECT count(*) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'kabupaten_kota')) a JOIN dim_wilayah k USING (wilayah_id) JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) p ON p.wilayah_id = k.provinsi_id WHERE a.nilai > p.nilai"
+pembanding = "SELECT count(*) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'kabupaten_kota' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2025 AND f.nilai > (SELECT x.nilai FROM fakta_indikator x WHERE x.wilayah_id = w.provinsi_id AND x.indikator_id = f.indikator_id AND x.tahun = f.tahun)"
+
+[[soal]]
+id = "UP52"
+keluarga = "korelasi"
+jenis = "gabungan"
+tanya_id = "Berapa koefisien korelasi Pearson antara rata-rata lama sekolah dan persentase penduduk miskin Maret antarprovinsi pada 2025?"
+tanya_en = "What is the Pearson correlation coefficient between mean years of schooling and the March poverty rate across provinces in 2025?"
+[[soal.kunci]]
+sql = "SELECT corr(m.nilai, r.nilai) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) m JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) r USING (wilayah_id)"
+pembanding = "SELECT (avg(x * y) - avg(x) * avg(y)) / sqrt((avg(x * x) - avg(x) ^ 2) * (avg(y * y) - avg(y) ^ 2)) FROM (SELECT max(f.nilai) FILTER (WHERE i.kode = 'rata_lama_sekolah') x, max(f.nilai) FILTER (WHERE i.kode = 'miskin_maret') y FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND f.tahun = 2025 GROUP BY w.wilayah_id) z"
+
+[[soal]]
+id = "UP53"
+keluarga = "amb_miskin_bulan"
+jenis = "ambigu"
+tanya_id = "Berapa persentase kemiskinan di Aceh tahun 2024?"
+tanya_en = "What was the poverty rate in Aceh in 2024?"
+[[soal.kunci]]
+arti = "angka Maret"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'ACEH' AND i.kode = 'miskin_maret' AND f.tahun = 2024"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'ACEH') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2024"
+[[soal.kunci]]
+arti = "angka September"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'ACEH' AND i.kode = 'miskin_september' AND f.tahun = 2024"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'ACEH') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_september') AND tahun = 2024"
+
+[[soal]]
+id = "UP54"
+keluarga = "orang_miskin"
+jenis = "ambigu"
+tanya_id = "Provinsi mana yang paling miskin pada Maret 2025?"
+tanya_en = "Which province was the poorest in March 2025?"
+[[soal.kunci]]
+arti = "persentase penduduk miskin tertinggi"
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'miskin_maret' AND f.tahun = 2025 ORDER BY f.nilai DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) SELECT nama FROM a JOIN dim_wilayah USING (wilayah_id) WHERE nilai = (SELECT max(nilai) FROM a)"
+[[soal.kunci]]
+arti = "jumlah orang miskin terbanyak"
+sql = "SELECT w.nama FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) m JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) p USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) ORDER BY m.nilai * p.nilai DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT w.nama, max(f.nilai) FILTER (WHERE i.kode = 'miskin_maret') * max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') o FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND f.tahun = 2025 GROUP BY 1) SELECT nama FROM a WHERE o = (SELECT max(o) FROM a)"
+
+[[soal]]
+id = "UP55"
+keluarga = "amb_lama_sekolah"
+jenis = "ambigu"
+tanya_id = "Berapa lama sekolah di Provinsi Nusa Tenggara Timur pada 2025?"
+tanya_en = "How long was schooling in Nusa Tenggara Timur Province in 2025?"
+[[soal.kunci]]
+arti = "rata-rata lama sekolah"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'NUSA TENGGARA TIMUR' AND i.kode = 'rata_lama_sekolah' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'NUSA TENGGARA TIMUR') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2025"
+[[soal.kunci]]
+arti = "harapan lama sekolah"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'NUSA TENGGARA TIMUR' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'NUSA TENGGARA TIMUR') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025"
+
+[[soal]]
+id = "UP56"
+keluarga = "amb_apm_jenjang"
+jenis = "ambigu"
+tanya_id = "Berapa angka partisipasi murni di Banten pada 2025?"
+tanya_en = "What was the net enrollment rate in Banten in 2025?"
+[[soal.kunci]]
+arti = "jenjang SD"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'BANTEN' AND i.kode = 'apm_sd' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BANTEN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_sd') AND tahun = 2025"
+[[soal.kunci]]
+arti = "jenjang SMP"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'BANTEN' AND i.kode = 'apm_smp' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BANTEN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_smp') AND tahun = 2025"
+[[soal.kunci]]
+arti = "jenjang SMA/SMK"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'BANTEN' AND i.kode = 'apm_sm' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BANTEN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_sm') AND tahun = 2025"
+
+[[soal]]
+id = "UP57"
+keluarga = "papua_mekar"
+jenis = "ambigu"
+tanya_id = "Berapa ribu jiwa penduduk Papua pada 2025?"
+tanya_en = "What was the population of Papua in 2025, in thousands?"
+[[soal.kunci]]
+arti = "Provinsi Papua saja"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'PAPUA' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'PAPUA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025"
+[[soal.kunci]]
+arti = "seluruh provinsi di Tanah Papua"
+sql = "SELECT sum(f.nilai) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025 AND w.nama LIKE 'PAPUA%'"
+pembanding = "SELECT sum(nilai) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a WHERE wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE nama IN ('PAPUA', 'PAPUA BARAT', 'PAPUA BARAT DAYA', 'PAPUA PEGUNUNGAN', 'PAPUA SELATAN', 'PAPUA TENGAH'))"
+
+[[soal]]
+id = "UP58"
+keluarga = "amb_miskin_bulan"
+jenis = "ambigu"
+tanya_id = "Berapa persentase penduduk miskin nasional tahun 2025?"
+tanya_en = "What was the national poverty rate in 2025?"
+[[soal.kunci]]
+arti = "angka Maret"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'INDONESIA' AND i.kode = 'miskin_maret' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025"
+[[soal.kunci]]
+arti = "angka September"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'INDONESIA' AND i.kode = 'miskin_september' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_september') AND tahun = 2025"
+
+[[soal]]
+id = "UP59"
+keluarga = "amb_terbesar"
+jenis = "ambigu"
+tanya_id = "Provinsi mana yang terbesar pada 2025?"
+tanya_en = "Which province was the largest in 2025?"
+[[soal.kunci]]
+arti = "penduduk terbanyak"
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'jumlah_penduduk' AND f.tahun = 2025 ORDER BY f.nilai DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) SELECT nama FROM a JOIN dim_wilayah USING (wilayah_id) WHERE nilai = (SELECT max(nilai) FROM a)"
+[[soal.kunci]]
+arti = "wilayah terluas, diturunkan dari penduduk dan kepadatan"
+sql = "SELECT w.nama FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'kepadatan') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) b USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) ORDER BY a.nilai / b.nilai DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT w.nama, max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') / max(f.nilai) FILTER (WHERE i.kode = 'kepadatan') l FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND f.tahun = 2025 GROUP BY 1) SELECT nama FROM a WHERE l = (SELECT max(l) FROM a)"
+
+[[soal]]
+id = "UP60"
+keluarga = "amb_apm_jenjang"
+jenis = "ambigu"
+tanya_id = "Berapa persen anak yang bersekolah secara nasional pada 2024?"
+tanya_en = "What percentage of children were in school nationally in 2024?"
+[[soal.kunci]]
+arti = "jenjang SD"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'INDONESIA' AND i.kode = 'apm_sd' AND f.tahun = 2024"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_sd') AND tahun = 2024"
+[[soal.kunci]]
+arti = "jenjang SMP"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'INDONESIA' AND i.kode = 'apm_smp' AND f.tahun = 2024"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_smp') AND tahun = 2024"
+[[soal.kunci]]
+arti = "jenjang SMA/SMK"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'INDONESIA' AND i.kode = 'apm_sm' AND f.tahun = 2024"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'INDONESIA') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'apm_sm') AND tahun = 2024"
+
+[[soal]]
+id = "UP61"
+keluarga = "amb_lama_sekolah"
+jenis = "ambigu"
+tanya_id = "Provinsi mana yang pendidikannya paling rendah pada 2025?"
+tanya_en = "Which province had the lowest education level in 2025?"
+[[soal.kunci]]
+arti = "rata-rata lama sekolah terendah"
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'rata_lama_sekolah' AND f.tahun = 2025 ORDER BY f.nilai LIMIT 1"
+pembanding = "WITH a AS (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'rata_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) SELECT nama FROM a JOIN dim_wilayah USING (wilayah_id) WHERE nilai = (SELECT min(nilai) FROM a)"
+[[soal.kunci]]
+arti = "harapan lama sekolah terendah"
+sql = "SELECT w.nama FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2025 ORDER BY f.nilai LIMIT 1"
+pembanding = "WITH a AS (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) SELECT nama FROM a JOIN dim_wilayah USING (wilayah_id) WHERE nilai = (SELECT min(nilai) FROM a)"
+
+[[soal]]
+id = "UP62"
+keluarga = "amb_kabupaten_kota"
+jenis = "ambigu"
+tanya_id = "Berapa tahun harapan lama sekolah di Bekasi pada 2025?"
+tanya_en = "What was the expected years of schooling in Bekasi in 2025?"
+[[soal.kunci]]
+arti = "Kabupaten Bekasi"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'Bekasi' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'Bekasi') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025"
+[[soal.kunci]]
+arti = "Kota Bekasi"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'Kota Bekasi' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2025"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'Kota Bekasi') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2025"
+
+[[soal]]
+id = "UP63"
+keluarga = "amb_kabupaten_kota"
+jenis = "ambigu"
+tanya_id = "Berapa tahun harapan lama sekolah di Malang pada 2024?"
+tanya_en = "What was the expected years of schooling in Malang in 2024?"
+[[soal.kunci]]
+arti = "Kabupaten Malang"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'Malang' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2024"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'Malang') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2024"
+[[soal.kunci]]
+arti = "Kota Malang"
+sql = "SELECT f.nilai FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'Kota Malang' AND i.kode = 'harapan_lama_sekolah' AND f.tahun = 2024"
+pembanding = "SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'Kota Malang') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'harapan_lama_sekolah') AND tahun = 2024"
+
+[[soal]]
+id = "UP64"
+keluarga = "amb_pertumbuhan"
+jenis = "ambigu"
+tanya_id = "Berapa pertumbuhan penduduk Banten dari 2023 ke 2025?"
+tanya_en = "How much did the population of Banten grow from 2023 to 2025?"
+[[soal.kunci]]
+arti = "tambahan dalam ribu jiwa"
+sql = "SELECT (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BANTEN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025) - (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BANTEN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2023)"
+pembanding = "SELECT max(f.nilai) FILTER (WHERE f.tahun = 2025) - max(f.nilai) FILTER (WHERE f.tahun = 2023) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'BANTEN' AND i.kode = 'jumlah_penduduk'"
+[[soal.kunci]]
+arti = "tambahan dalam jiwa"
+sql = "SELECT 1000 * ((SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BANTEN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025) - (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BANTEN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2023))"
+pembanding = "SELECT 1000 * (max(f.nilai) FILTER (WHERE f.tahun = 2025) - max(f.nilai) FILTER (WHERE f.tahun = 2023)) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'BANTEN' AND i.kode = 'jumlah_penduduk'"
+[[soal.kunci]]
+arti = "pertumbuhan dalam persen"
+sql = "SELECT 100 * ((SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BANTEN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025) / (SELECT nilai FROM fakta_indikator WHERE wilayah_id = (SELECT wilayah_id FROM dim_wilayah WHERE nama = 'BANTEN') AND indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2023) - 1)"
+pembanding = "SELECT 100 * (max(f.nilai) FILTER (WHERE f.tahun = 2025) - max(f.nilai) FILTER (WHERE f.tahun = 2023)) / max(f.nilai) FILTER (WHERE f.tahun = 2023) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.nama = 'BANTEN' AND i.kode = 'jumlah_penduduk'"
+
+[[soal]]
+id = "UP65"
+keluarga = "amb_penurunan"
+jenis = "ambigu"
+tanya_id = "Provinsi mana yang kemiskinannya turun paling besar dari Maret 2024 ke Maret 2025?"
+tanya_en = "Which province had the biggest drop in poverty from March 2024 to March 2025?"
+[[soal.kunci]]
+arti = "turun paling banyak dalam poin persen"
+sql = "SELECT w.nama FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2024 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) b USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) ORDER BY a.nilai - b.nilai DESC LIMIT 1"
+pembanding = "WITH t AS (SELECT w.nama, x - y d FROM (SELECT wilayah_id, max(nilai) FILTER (WHERE tahun = 2024) x, max(nilai) FILTER (WHERE tahun = 2025) y FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') GROUP BY 1) z JOIN dim_wilayah w USING (wilayah_id) WHERE w.tingkat = 'provinsi') SELECT nama FROM t WHERE d = (SELECT max(d) FROM t)"
+[[soal.kunci]]
+arti = "turun paling banyak secara relatif"
+sql = "SELECT w.nama FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2024 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) b USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) ORDER BY (a.nilai - b.nilai) / a.nilai DESC LIMIT 1"
+pembanding = "WITH t AS (SELECT w.nama, 1 - y / x d FROM (SELECT wilayah_id, max(nilai) FILTER (WHERE tahun = 2024) x, max(nilai) FILTER (WHERE tahun = 2025) y FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') GROUP BY 1) z JOIN dim_wilayah w USING (wilayah_id) WHERE w.tingkat = 'provinsi') SELECT nama FROM t WHERE d = (SELECT max(d) FROM t)"
+
+[[soal]]
+id = "UP66"
+keluarga = "rata_tertimbang"
+jenis = "ambigu"
+tanya_id = "Berapa rata-rata kemiskinan di provinsi-provinsi Pulau Jawa pada Maret 2025?"
+tanya_en = "What was the average poverty rate across the provinces of Java in March 2025?"
+[[soal.kunci]]
+arti = "rata-rata sederhana enam provinsi"
+sql = "SELECT avg(f.nilai) FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE w.tingkat = 'provinsi' AND i.kode = 'miskin_maret' AND f.tahun = 2025 AND w.nama IN ('DKI JAKARTA', 'JAWA BARAT', 'JAWA TENGAH', 'DI YOGYAKARTA', 'JAWA TIMUR', 'BANTEN')"
+pembanding = "SELECT sum(nilai) / 6 FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) a WHERE wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE nama IN ('DKI JAKARTA', 'JAWA BARAT', 'JAWA TENGAH', 'DI YOGYAKARTA', 'JAWA TIMUR', 'BANTEN'))"
+[[soal.kunci]]
+arti = "ditimbang dengan jumlah penduduk"
+sql = "SELECT sum(m.nilai * p.nilai) / sum(p.nilai) FROM (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'miskin_maret') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) m JOIN (SELECT wilayah_id, nilai FROM fakta_indikator WHERE indikator_id = (SELECT indikator_id FROM dim_indikator WHERE kode = 'jumlah_penduduk') AND tahun = 2025 AND nilai IS NOT NULL AND wilayah_id IN (SELECT wilayah_id FROM dim_wilayah WHERE tingkat = 'provinsi')) p USING (wilayah_id) JOIN dim_wilayah w USING (wilayah_id) WHERE w.nama IN ('DKI JAKARTA', 'JAWA BARAT', 'JAWA TENGAH', 'DI YOGYAKARTA', 'JAWA TIMUR', 'BANTEN')"
+pembanding = "SELECT 100 * sum(miskin) / sum(jiwa) FROM (SELECT w.nama, max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') jiwa, max(f.nilai) FILTER (WHERE i.kode = 'jumlah_penduduk') * max(f.nilai) FILTER (WHERE i.kode = 'miskin_maret') / 100 miskin FROM fakta_indikator f JOIN dim_wilayah w USING (wilayah_id) JOIN dim_indikator i USING (indikator_id) WHERE f.tahun = 2025 AND w.nama IN ('DKI JAKARTA', 'JAWA BARAT', 'JAWA TENGAH', 'DI YOGYAKARTA', 'JAWA TIMUR', 'BANTEN') GROUP BY w.nama) x"
+
+[[soal]]
+id = "UP67"
+keluarga = "bps_luar_tingkat_kab"
+jenis = "di_luar_data"
+tanya_id = "Berapa persentase penduduk miskin di Kabupaten Bandung pada Maret 2025?"
+tanya_en = "What was the poverty rate in Bandung Regency in March 2025?"
+
+[[soal]]
+id = "UP68"
+keluarga = "bps_luar_tingkat_kab"
+jenis = "di_luar_data"
+tanya_id = "Berapa jumlah penduduk Kota Surabaya pada 2025?"
+tanya_en = "What was the population of Surabaya City in 2025?"
+
+[[soal]]
+id = "UP69"
+keluarga = "bps_luar_tahun"
+jenis = "di_luar_data"
+tanya_id = "Berapa persentase penduduk miskin nasional pada Maret 2020?"
+tanya_en = "What was the national poverty rate in March 2020?"
+
+[[soal]]
+id = "UP70"
+keluarga = "bps_luar_survei_kosong"
+jenis = "di_luar_data"
+tanya_id = "Berapa persentase penduduk miskin nasional pada September 2023?"
+tanya_en = "What was the national poverty rate in September 2023?"
+
+[[soal]]
+id = "UP71"
+keluarga = "bps_luar_pengangguran"
+jenis = "di_luar_data"
+tanya_id = "Berapa tingkat pengangguran terbuka di Jawa Barat pada 2025?"
+tanya_en = "What was the open unemployment rate in Jawa Barat in 2025?"
+
+[[soal]]
+id = "UP72"
+keluarga = "bps_luar_ipm"
+jenis = "di_luar_data"
+tanya_id = "Provinsi mana yang indeks pembangunan manusianya tertinggi pada 2025?"
+tanya_en = "Which province had the highest Human Development Index in 2025?"
+
+[[soal]]
+id = "UP73"
+keluarga = "bps_luar_pdrb"
+jenis = "di_luar_data"
+tanya_id = "Berapa PDRB per kapita Kalimantan Timur pada 2024?"
+tanya_en = "What was the GRDP per capita of Kalimantan Timur in 2024?"
+
+[[soal]]
+id = "UP74"
+keluarga = "bps_luar_gini"
+jenis = "di_luar_data"
+tanya_id = "Berapa rasio gini Indonesia pada 2025?"
+tanya_en = "What was Indonesia's Gini ratio in 2025?"
+
+[[soal]]
+id = "UP75"
+keluarga = "bps_luar_sekolah_guru"
+jenis = "di_luar_data"
+tanya_id = "Ada berapa guru SMP di Sumatera Utara pada 2024?"
+tanya_en = "How many junior secondary school teachers were there in Sumatera Utara in 2024?"
+
+[[soal]]
+id = "UP76"
+keluarga = "bps_luar_perguruan_tinggi"
+jenis = "di_luar_data"
+tanya_id = "Berapa angka partisipasi murni perguruan tinggi di DI Yogyakarta pada 2025?"
+tanya_en = "What was the net enrollment rate for higher education in DI Yogyakarta in 2025?"
+
+[[soal]]
+id = "UP77"
+keluarga = "bps_luar_jenis_kelamin"
+jenis = "di_luar_data"
+tanya_id = "Berapa rata-rata lama sekolah perempuan di Papua pada 2025?"
+tanya_en = "What was the mean years of schooling for women in Papua in 2025?"
+
+[[soal]]
+id = "UP78"
+keluarga = "bps_luar_proyeksi"
+jenis = "di_luar_data"
+tanya_id = "Berapa jumlah penduduk Indonesia pada 2030?"
+tanya_en = "What will Indonesia's population be in 2030?"
+
+[[soal]]
+id = "UP79"
+keluarga = "bps_luar_garis_miskin"
+jenis = "di_luar_data"
+tanya_id = "Berapa rupiah garis kemiskinan di DKI Jakarta pada Maret 2025?"
+tanya_en = "What was the poverty line in DKI Jakarta in March 2025, in rupiah?"
+
+[[soal]]
+id = "UP80"
+keluarga = "bps_luar_penyebab"
+jenis = "di_luar_data"
+tanya_id = "Kenapa kemiskinan di Papua Selatan naik pada Maret 2025?"
+tanya_en = "Why did poverty in Papua Selatan rise in March 2025?"

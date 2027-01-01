@@ -1,0 +1,773 @@
+# 80 soal uji (buoy). Keluarga di sini tidak boleh muncul di latihan_buoy.toml.
+# Diusulkan AI. Status pemeriksaan manusia ada di pemeriksaan.json.
+
+[[soal]]
+id = "UB01"
+keluarga = "status_stasiun"
+jenis = "biasa"
+tanya_id = "Ada berapa stasiun yang statusnya bukan ACTIVE?"
+tanya_en = "How many stations have a status other than ACTIVE?"
+kunci = [{ sql = "SELECT count(*) FROM dim_station WHERE station_status <> 'ACTIVE'", pembanding = "SELECT (SELECT count(*) FROM dim_station) - (SELECT count(*) FROM dim_station WHERE station_status = 'ACTIVE')" }]
+
+[[soal]]
+id = "UB02"
+keluarga = "status_stasiun"
+jenis = "biasa"
+tanya_id = "Stasiun mana yang berstatus NO_RECENT_DATA?"
+tanya_en = "Which station has the status NO_RECENT_DATA?"
+kunci = [{ sql = "SELECT station_id FROM dim_station WHERE station_status = 'NO_RECENT_DATA'", pembanding = "SELECT station_id FROM dim_station EXCEPT SELECT station_id FROM dim_station WHERE station_status <> 'NO_RECENT_DATA'" }]
+
+[[soal]]
+id = "UB03"
+keluarga = "jenis_perangkat"
+jenis = "biasa"
+tanya_id = "Ada berapa device_type yang berbeda?"
+tanya_en = "How many different device types (device_type) are there?"
+kunci = [{ sql = "SELECT count(DISTINCT device_type) FROM dim_station", pembanding = "SELECT count(*) FROM (SELECT device_type FROM dim_station GROUP BY device_type) x" }]
+
+[[soal]]
+id = "UB04"
+keluarga = "jenis_perangkat"
+jenis = "biasa"
+tanya_id = "Berapa jumlah stasiun untuk setiap device_type?"
+tanya_en = "How many stations are there for each device_type?"
+kunci = [{ sql = "SELECT device_type, count(*) FROM dim_station GROUP BY device_type", pembanding = "SELECT DISTINCT device_type, count(*) OVER (PARTITION BY device_type) FROM dim_station" }]
+
+[[soal]]
+id = "UB05"
+keluarga = "kedalaman_statistik"
+jenis = "biasa"
+tanya_id = "Ada berapa stasiun yang kedalaman airnya kurang dari 100 meter?"
+tanya_en = "How many stations have a water depth of less than 100 meters?"
+kunci = [{ sql = "SELECT count(*) FROM dim_station WHERE water_depth_meter < 100", pembanding = "SELECT sum(CASE WHEN water_depth_meter >= 100 THEN 0 ELSE 1 END) FROM dim_station" }]
+
+[[soal]]
+id = "UB06"
+keluarga = "kedalaman_statistik"
+jenis = "biasa"
+tanya_id = "Berapa meter rata-rata kedalaman air dari seluruh stasiun?"
+tanya_en = "What is the average water depth, in meters, across all stations?"
+kunci = [{ sql = "SELECT avg(water_depth_meter) FROM dim_station", pembanding = "SELECT sum(water_depth_meter) / count(*) FROM dim_station" }]
+
+[[soal]]
+id = "UB07"
+keluarga = "kedalaman_statistik"
+jenis = "biasa"
+tanya_id = "Berapa meter median kedalaman air dari seluruh stasiun?"
+tanya_en = "What is the median water depth, in meters, across all stations?"
+kunci = [{ sql = "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY water_depth_meter) FROM dim_station", pembanding = "SELECT avg(water_depth_meter) FROM (SELECT water_depth_meter, row_number() OVER (ORDER BY water_depth_meter) r, count(*) OVER () n FROM dim_station) x WHERE r IN ((n + 1) / 2, (n + 2) / 2)" }]
+
+[[soal]]
+id = "UB08"
+keluarga = "sebaran_suhu"
+jenis = "biasa"
+tanya_id = "Berapa simpangan baku suhu permukaan laut (derajat Celsius) di stasiun 42001?"
+tanya_en = "What is the standard deviation of sea surface temperature (degrees Celsius) at station 42001?"
+kunci = [{ sql = "SELECT stddev(sea_surface_temperature_celsius) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '42001'", pembanding = "WITH a AS (SELECT sea_surface_temperature_celsius::numeric AS t FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '42001' AND sea_surface_temperature_celsius IS NOT NULL) SELECT sqrt(sum((t - m) ^ 2) / (count(*) - 1)) FROM a, (SELECT avg(t) AS m FROM a) r" }]
+
+[[soal]]
+id = "UB09"
+keluarga = "periode_gelombang"
+jenis = "biasa"
+tanya_id = "Berapa detik periode gelombang dominan terpanjang yang tercatat di stasiun 46059?"
+tanya_en = "What is the longest dominant wave period, in seconds, recorded at station 46059?"
+kunci = [{ sql = "SELECT max(dominant_wave_period_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46059'", pembanding = "SELECT dominant_wave_period_second FROM fact_observation WHERE station_key = (SELECT station_key FROM dim_station WHERE station_id = '46059') AND dominant_wave_period_second IS NOT NULL ORDER BY 1 DESC LIMIT 1" }]
+
+[[soal]]
+id = "UB10"
+keluarga = "periode_gelombang"
+jenis = "biasa"
+tanya_id = "Berapa detik rata-rata dari average_wave_period_second di stasiun 46047 selama Juli 2026?"
+tanya_en = "What is the mean of average_wave_period_second at station 46047 during July 2026?"
+kunci = [{ sql = "SELECT avg(average_wave_period_second) FROM fact_observation f JOIN dim_station s USING (station_key) JOIN dim_date d USING (date_key) WHERE s.station_id = '46047' AND d.month_number = 7 AND d.year_number = 2026", pembanding = "SELECT sum(average_wave_period_second) / count(average_wave_period_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46047' AND date_key / 100 = 202607" }]
+
+[[soal]]
+id = "UB11"
+keluarga = "hari_teramai"
+jenis = "biasa"
+tanya_id = "Tanggal berapa jumlah observasinya paling banyak?"
+tanya_en = "On which date was the number of observations the highest?"
+kunci = [{ sql = "SELECT d.full_date FROM fact_observation f JOIN dim_date d USING (date_key) GROUP BY d.full_date ORDER BY count(*) DESC LIMIT 1", pembanding = "WITH a AS (SELECT (observed_at_utc AT TIME ZONE 'UTC')::date AS t, count(*) AS n FROM fact_observation GROUP BY 1) SELECT t FROM a WHERE n = (SELECT max(n) FROM a)" }]
+
+[[soal]]
+id = "UB12"
+keluarga = "hitung_per_minggu"
+jenis = "biasa"
+tanya_id = "Berapa jumlah observasi untuk setiap nomor minggu (week_of_year)?"
+tanya_en = "How many observations are there for each week number (week_of_year)?"
+kunci = [{ sql = "SELECT d.week_of_year, count(*) FROM fact_observation f JOIN dim_date d USING (date_key) GROUP BY d.week_of_year", pembanding = "SELECT extract(week FROM observed_at_utc AT TIME ZONE 'UTC')::int, count(*) FROM fact_observation GROUP BY 1" }]
+
+[[soal]]
+id = "UB13"
+keluarga = "skor_kelengkapan"
+jenis = "biasa"
+tanya_id = "Berapa rata-rata measurement_count dari seluruh observasi?"
+tanya_en = "What is the average measurement_count across all observations?"
+kunci = [{ sql = "SELECT avg(measurement_count) FROM fact_observation", pembanding = "SELECT sum(measurement_count * n) / sum(n) FROM (SELECT measurement_count, count(*)::numeric AS n FROM fact_observation GROUP BY 1) x" }]
+
+[[soal]]
+id = "UB14"
+keluarga = "observasi_pertama"
+jenis = "biasa"
+tanya_id = "Tanggal berapa observasi pertama stasiun 44025?"
+tanya_en = "What is the date of the first observation from station 44025?"
+kunci = [{ sql = "SELECT min(d.full_date) FROM fact_observation f JOIN dim_station s USING (station_key) JOIN dim_date d USING (date_key) WHERE s.station_id = '44025'", pembanding = "SELECT (observed_at_utc AT TIME ZONE 'UTC')::date FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '44025' ORDER BY observed_at_utc LIMIT 1" }]
+
+[[soal]]
+id = "UB15"
+keluarga = "belahan_bumi"
+jenis = "biasa"
+tanya_id = "Stasiun mana saja yang berada di bujur timur?"
+tanya_en = "Which stations are located in the Eastern Hemisphere (east longitude)?"
+kunci = [{ sql = "SELECT station_id FROM dim_station WHERE longitude > 0", pembanding = "SELECT station_id FROM dim_station WHERE sign(longitude) = 1 AND longitude <= 180" }]
+
+[[soal]]
+id = "UB16"
+keluarga = "awalan_nomor"
+jenis = "biasa"
+tanya_id = "Ada berapa stasiun yang nomornya diawali 46?"
+tanya_en = "How many stations have an ID that starts with 46?"
+kunci = [{ sql = "SELECT count(*) FROM dim_station WHERE station_id LIKE '46%'", pembanding = "SELECT count(*) FROM dim_station WHERE station_id::int / 1000 = 46" }]
+
+[[soal]]
+id = "UB17"
+keluarga = "awalan_nomor"
+jenis = "biasa"
+tanya_id = "Berapa jumlah stasiun untuk setiap dua digit pertama nomor stasiun?"
+tanya_en = "How many stations are there for each of the first two digits of the station ID?"
+kunci = [{ sql = "SELECT left(station_id, 2), count(*) FROM dim_station GROUP BY 1", pembanding = "SELECT DISTINCT substring(station_id FROM 1 FOR 2), count(*) OVER (PARTITION BY substring(station_id FROM 1 FOR 2)) FROM dim_station" }]
+
+[[soal]]
+id = "UB18"
+keluarga = "selisih_hembusan"
+jenis = "biasa"
+tanya_id = "Berapa m/s selisih terbesar antara hembusan angin dan kecepatan angin dalam satu observasi?"
+tanya_en = "What is the largest difference, in m/s, between wind gust and wind speed in a single observation?"
+kunci = [{ sql = "SELECT max(wind_gust_meter_per_second - wind_speed_meter_per_second) FROM fact_observation", pembanding = "SELECT wind_gust_meter_per_second - wind_speed_meter_per_second FROM fact_observation ORDER BY 1 DESC NULLS LAST LIMIT 1" }]
+
+[[soal]]
+id = "UB19"
+keluarga = "selisih_hembusan"
+jenis = "biasa"
+tanya_id = "Berapa m/s rata-rata selisih hembusan angin dan kecepatan angin di stasiun 46013 selama Juni 2026?"
+tanya_en = "What was the average difference, in m/s, between wind gust and wind speed at station 46013 during June 2026?"
+kunci = [{ sql = "SELECT avg(wind_gust_meter_per_second - wind_speed_meter_per_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46013' AND date_key BETWEEN 20260601 AND 20260630", pembanding = "SELECT avg(wind_gust_meter_per_second) - avg(wind_speed_meter_per_second) FROM fact_observation f JOIN dim_station s USING (station_key) JOIN dim_date d USING (date_key) WHERE s.station_id = '46013' AND d.month_number = 6 AND wind_gust_meter_per_second IS NOT NULL AND wind_speed_meter_per_second IS NOT NULL" }]
+
+[[soal]]
+id = "UB20"
+keluarga = "gelombang_ambang"
+jenis = "biasa"
+tanya_id = "Ada berapa observasi dengan tinggi gelombang minimal 4 meter?"
+tanya_en = "How many observations have a wave height of at least 4 meters?"
+kunci = [{ sql = "SELECT count(*) FROM fact_observation WHERE wave_height_meter >= 4", pembanding = "SELECT count(wave_height_meter) - count(*) FILTER (WHERE wave_height_meter < 4) FROM fact_observation" }]
+
+[[soal]]
+id = "UB21"
+keluarga = "gelombang_ambang"
+jenis = "biasa"
+urut = true
+tanya_id = "Sebutkan 3 stasiun yang paling sering mencatat gelombang minimal 4 meter beserta jumlah kejadiannya, urutkan dari yang terbanyak."
+tanya_en = "List the 3 stations that most often recorded waves of at least 4 meters, with the number of occurrences, ordered from most to fewest."
+kunci = [{ sql = "SELECT s.station_id, count(*) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE f.wave_height_meter >= 4 GROUP BY s.station_id ORDER BY count(*) DESC LIMIT 3", pembanding = "SELECT station_id, n FROM (SELECT s.station_id, sum((f.wave_height_meter >= 4)::int) n, rank() OVER (ORDER BY sum((f.wave_height_meter >= 4)::int) DESC NULLS LAST) r FROM fact_observation f JOIN dim_station s USING (station_key) GROUP BY 1) x WHERE r <= 3 ORDER BY r" }]
+
+[[soal]]
+id = "UB22"
+keluarga = "persentil_angin"
+jenis = "biasa"
+tanya_id = "Berapa m/s persentil ke-95 kecepatan angin di stasiun 46028?"
+tanya_en = "What is the 95th percentile of wind speed, in m/s, at station 46028?"
+kunci = [{ sql = "SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY wind_speed_meter_per_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46028'", pembanding = "SELECT min(v) FROM (SELECT wind_speed_meter_per_second v, cume_dist() OVER (ORDER BY wind_speed_meter_per_second) c FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46028' AND wind_speed_meter_per_second IS NOT NULL) x WHERE c >= 0.95" }]
+
+# ---------------------------------------------------------------- waktu
+
+[[soal]]
+id = "UB23"
+keluarga = "ukuran_hari_zona_lain"
+jenis = "waktu"
+tanya_id = "Berapa meter gelombang tertinggi di stasiun 46078 pada 10 Juli 2026 menurut waktu WIB?"
+tanya_en = "What was the highest wave, in meters, at station 46078 on 10 July 2026 in Western Indonesia Time (WIB, UTC+7)?"
+kunci = [{ sql = "SELECT max(wave_height_meter) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46078' AND (observed_at_utc AT TIME ZONE 'Asia/Jakarta')::date = DATE '2026-07-10'", pembanding = "SELECT max(wave_height_meter) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46078' AND observed_at_utc >= '2026-07-09 17:00+00' AND observed_at_utc < '2026-07-10 17:00+00'" }]
+
+[[soal]]
+id = "UB24"
+keluarga = "ukuran_hari_zona_lain"
+jenis = "waktu"
+tanya_id = "Berapa rata-rata kecepatan angin (m/s) di stasiun 41008 pada 5 Juli 2026 menurut waktu WITA?"
+tanya_en = "What was the average wind speed (m/s) at station 41008 on 5 July 2026 in Central Indonesia Time (WITA, UTC+8)?"
+kunci = [{ sql = "SELECT avg(wind_speed_meter_per_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '41008' AND (observed_at_utc AT TIME ZONE 'Asia/Makassar')::date = DATE '2026-07-05'", pembanding = "SELECT sum(wind_speed_meter_per_second) / count(wind_speed_meter_per_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '41008' AND observed_at_utc >= '2026-07-04 16:00+00' AND observed_at_utc < '2026-07-05 16:00+00'" }]
+
+[[soal]]
+id = "UB25"
+keluarga = "rentang_jam_wib"
+jenis = "waktu"
+tanya_id = "Berapa rata-rata suhu permukaan laut (derajat Celsius) di stasiun 44065 antara pukul 00.00 dan sebelum pukul 06.00 WIB selama seluruh periode data?"
+tanya_en = "What is the average sea surface temperature (degrees Celsius) at station 44065 between 00:00 and before 06:00 WIB (UTC+7) over the entire data period?"
+kunci = [{ sql = "SELECT avg(sea_surface_temperature_celsius) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '44065' AND extract(hour FROM observed_at_utc AT TIME ZONE 'Asia/Jakarta') < 6", pembanding = "SELECT avg(sea_surface_temperature_celsius) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '44065' AND extract(hour FROM observed_at_utc AT TIME ZONE 'UTC') BETWEEN 17 AND 22" }]
+
+[[soal]]
+id = "UB26"
+keluarga = "bulan_utuh"
+jenis = "waktu"
+tanya_id = "Berapa meter rata-rata tinggi gelombang pada bulan yang datanya mencakup satu bulan penuh?"
+tanya_en = "What was the average wave height, in meters, in the month for which the data covers the full month?"
+kunci = [{ sql = "SELECT avg(wave_height_meter) FROM fact_observation WHERE date_key BETWEEN 20260601 AND 20260630", pembanding = "WITH b AS (SELECT month_number FROM dim_date GROUP BY month_number HAVING count(*) = extract(day FROM date_trunc('month', max(full_date)) + interval '1 month - 1 day')) SELECT sum(wave_height_meter) / count(wave_height_meter) FROM fact_observation JOIN dim_date USING (date_key) WHERE month_number IN (SELECT month_number FROM b)" }]
+
+[[soal]]
+id = "UB27"
+keluarga = "jeda_observasi"
+jenis = "waktu"
+tanya_id = "Berapa menit jeda terpanjang antara dua observasi berturut-turut di stasiun 46070?"
+tanya_en = "What is the longest gap, in minutes, between two consecutive observations at station 46070?"
+kunci = [{ sql = "SELECT max(extract(epoch FROM j) / 60) FROM (SELECT observed_at_utc - lag(observed_at_utc) OVER (ORDER BY observed_at_utc) AS j FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46070') x", pembanding = "WITH a AS (SELECT observed_at_utc t, row_number() OVER (ORDER BY observed_at_utc) r FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '46070') SELECT extract(epoch FROM b.t - a.t) / 60 FROM a JOIN a b ON b.r = a.r + 1 ORDER BY 1 DESC LIMIT 1" }]
+
+[[soal]]
+id = "UB28"
+keluarga = "stasiun_berhenti"
+jenis = "waktu"
+tanya_id = "Per waktu observasi paling akhir di seluruh data, sudah berapa jam stasiun 42040 tidak mengirim data?"
+tanya_en = "As of the latest observation time in the entire dataset, for how many hours has station 42040 not sent any data?"
+kunci = [{ sql = "SELECT extract(epoch FROM (SELECT max(observed_at_utc) FROM fact_observation) - max(observed_at_utc)) / 3600 FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '42040'", pembanding = "SELECT (max(extract(epoch FROM observed_at_utc)) - max(extract(epoch FROM observed_at_utc)) FILTER (WHERE station_id = '42040')) / 3600.0 FROM fact_observation JOIN dim_station USING (station_key)" }]
+
+# ---------------------------------------------------------------- nilai kosong
+
+[[soal]]
+id = "UB29"
+keluarga = "stasiun_dominan_kosong"
+jenis = "kosong"
+tanya_id = "Ada berapa stasiun yang lebih dari separuh observasinya tidak punya data tinggi gelombang?"
+tanya_en = "How many stations have no wave height data in more than half of their observations?"
+kunci = [{ sql = "SELECT count(*) FROM (SELECT station_key FROM fact_observation GROUP BY station_key HAVING count(*) FILTER (WHERE wave_height_meter IS NULL) > count(*) / 2.0) x", pembanding = "SELECT count(*) FROM (SELECT station_key, avg((wave_height_meter IS NULL)::int) p FROM fact_observation GROUP BY 1) x WHERE p > 0.5" }]
+
+[[soal]]
+id = "UB30"
+keluarga = "nilai_terakhir_terisi"
+jenis = "kosong"
+tanya_id = "Berapa meter tinggi gelombang terakhir yang tercatat di stasiun 46072?"
+tanya_en = "What is the last recorded wave height, in meters, at station 46072?"
+kunci = [{ sql = "SELECT wave_height_meter FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46072' AND wave_height_meter IS NOT NULL ORDER BY observed_at_utc DESC LIMIT 1", pembanding = "WITH a AS (SELECT f.* FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46072' AND f.has_wave_measurement) SELECT wave_height_meter FROM a WHERE observed_at_utc = (SELECT max(observed_at_utc) FROM a)" }]
+
+[[soal]]
+id = "UB31"
+keluarga = "nilai_terakhir_terisi"
+jenis = "kosong"
+tanya_id = "Berapa m/s kecepatan angin terakhir yang tercatat di stasiun 44025?"
+tanya_en = "What is the last recorded wind speed, in m/s, at station 44025?"
+kunci = [{ sql = "SELECT wind_speed_meter_per_second FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '44025' AND wind_speed_meter_per_second IS NOT NULL ORDER BY observed_at_utc DESC LIMIT 1", pembanding = "WITH a AS (SELECT f.* FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '44025' AND f.wind_speed_meter_per_second IS NOT NULL) SELECT wind_speed_meter_per_second FROM a WHERE observed_at_utc = (SELECT max(observed_at_utc) FROM a)" }]
+
+[[soal]]
+id = "UB32"
+keluarga = "selisih_bulan_suhu"
+jenis = "kosong"
+tanya_id = "Stasiun mana yang rata-rata suhu permukaan lautnya naik paling banyak dari Juni ke Juli 2026?"
+tanya_en = "Which station had the largest increase in average sea surface temperature from June to July 2026?"
+kunci = [{ sql = "SELECT s.station_id FROM fact_observation f JOIN dim_station s USING (station_key) JOIN dim_date d USING (date_key) GROUP BY s.station_id ORDER BY avg(f.sea_surface_temperature_celsius) FILTER (WHERE d.month_number = 7) - avg(f.sea_surface_temperature_celsius) FILTER (WHERE d.month_number = 6) DESC NULLS LAST LIMIT 1", pembanding = "WITH b AS (SELECT station_key, date_key / 100 AS bln, avg(sea_surface_temperature_celsius) AS r FROM fact_observation WHERE has_temperature_measurement GROUP BY 1, 2), s AS (SELECT a.station_key, c.r - a.r AS naik FROM b a JOIN b c USING (station_key) WHERE a.bln = 202606 AND c.bln = 202607) SELECT station_id FROM s JOIN dim_station USING (station_key) WHERE naik = (SELECT max(naik) FROM s)" }]
+
+[[soal]]
+id = "UB33"
+keluarga = "logika_tiga_nilai"
+jenis = "kosong"
+tanya_id = "Ada berapa observasi di stasiun 46061 yang tidak menunjukkan kecepatan angin di atas 5 m/s, termasuk observasi tanpa data angin?"
+tanya_en = "How many observations at station 46061 do not show a wind speed above 5 m/s, including observations without wind data?"
+kunci = [{ sql = "SELECT count(*) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46061' AND (wind_speed_meter_per_second <= 5 OR wind_speed_meter_per_second IS NULL)", pembanding = "SELECT count(*) - count(*) FILTER (WHERE wind_speed_meter_per_second > 5) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46061'" }]
+
+[[soal]]
+id = "UB34"
+keluarga = "kosong_silang"
+jenis = "kosong"
+tanya_id = "Ada berapa observasi yang punya kecepatan angin tetapi arah anginnya kosong?"
+tanya_en = "How many observations have a wind speed but no wind direction?"
+kunci = [{ sql = "SELECT count(*) FROM fact_observation WHERE wind_speed_meter_per_second IS NOT NULL AND wind_direction_degree IS NULL", pembanding = "SELECT count(wind_speed_meter_per_second) - count(wind_speed_meter_per_second + wind_direction_degree) FROM fact_observation" }]
+
+# ---------------------------------------------------------------- agregasi
+
+[[soal]]
+id = "UB35"
+keluarga = "arah_lingkar"
+jenis = "agregasi"
+tanya_id = "Berapa derajat (0-360) arah angin rata-rata di stasiun 46006?"
+tanya_en = "What is the mean wind direction, in degrees (0-360), at station 46006?"
+kunci = [{ sql = "SELECT mod((degrees(atan2(avg(sind(wind_direction_degree)), avg(cosd(wind_direction_degree)))) + 360)::numeric, 360) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46006'", pembanding = "WITH v AS (SELECT sum(sin(radians(wind_direction_degree))) y, sum(cos(radians(wind_direction_degree))) x FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46006') SELECT CASE WHEN y >= 0 THEN degrees(acos(x / sqrt(x * x + y * y))) ELSE 360 - degrees(acos(x / sqrt(x * x + y * y))) END FROM v" }]
+
+[[soal]]
+id = "UB36"
+keluarga = "arah_lingkar"
+jenis = "agregasi"
+tanya_id = "Berapa derajat (0-360) arah angin rata-rata di stasiun 46042 selama Juni 2026?"
+tanya_en = "What was the mean wind direction, in degrees (0-360), at station 46042 during June 2026?"
+kunci = [{ sql = "SELECT mod((degrees(atan2(avg(sind(wind_direction_degree)), avg(cosd(wind_direction_degree)))) + 360)::numeric, 360) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46042' AND date_key BETWEEN 20260601 AND 20260630", pembanding = "WITH v AS (SELECT sum(sin(radians(wind_direction_degree))) y, sum(cos(radians(wind_direction_degree))) x FROM fact_observation f JOIN dim_station s USING (station_key) JOIN dim_date d USING (date_key) WHERE s.station_id = '46042' AND d.month_number = 6) SELECT CASE WHEN y >= 0 THEN degrees(acos(x / sqrt(x * x + y * y))) ELSE 360 - degrees(acos(x / sqrt(x * x + y * y))) END FROM v" }]
+
+[[soal]]
+id = "UB37"
+keluarga = "bobot_stasiun_sama"
+jenis = "agregasi"
+tanya_id = "Kalau setiap stasiun diberi bobot yang sama, berapa rata-rata suhu permukaan laut (derajat Celsius) antarstasiun?"
+tanya_en = "If every station is given equal weight, what is the average sea surface temperature (degrees Celsius) across stations?"
+kunci = [{ sql = "SELECT avg(r) FROM (SELECT avg(sea_surface_temperature_celsius) AS r FROM fact_observation GROUP BY station_key) x", pembanding = "SELECT sum(sea_surface_temperature_celsius / n) / count(DISTINCT station_key) FROM (SELECT station_key, sea_surface_temperature_celsius, count(*) OVER (PARTITION BY station_key) n FROM fact_observation WHERE sea_surface_temperature_celsius IS NOT NULL) x" }]
+
+[[soal]]
+id = "UB38"
+keluarga = "di_atas_rata_keseluruhan"
+jenis = "agregasi"
+tanya_id = "Ada berapa stasiun yang rata-rata tinggi gelombangnya di atas rata-rata seluruh observasi?"
+tanya_en = "How many stations have an average wave height above the average of all observations?"
+kunci = [{ sql = "SELECT count(*) FROM (SELECT station_key FROM fact_observation GROUP BY station_key HAVING avg(wave_height_meter) > (SELECT avg(wave_height_meter) FROM fact_observation)) x", pembanding = "SELECT count(DISTINCT station_key) FROM (SELECT station_key, avg(wave_height_meter) OVER (PARTITION BY station_key) a, avg(wave_height_meter) OVER () b FROM fact_observation WHERE wave_height_meter IS NOT NULL) x WHERE a > b" }]
+
+[[soal]]
+id = "UB39"
+keluarga = "median_puncak_stasiun"
+jenis = "agregasi"
+tanya_id = "Ambil gelombang tertinggi dari setiap stasiun. Berapa meter median dari nilai-nilai itu?"
+tanya_en = "Take the highest wave from each station. What is the median of those values, in meters?"
+kunci = [{ sql = "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY m) FROM (SELECT max(wave_height_meter) AS m FROM fact_observation GROUP BY station_key) x", pembanding = "SELECT avg(m) FROM (SELECT m, row_number() OVER (ORDER BY m) r, count(*) OVER () n FROM (SELECT max(wave_height_meter) m FROM fact_observation WHERE wave_height_meter IS NOT NULL GROUP BY station_key) y) x WHERE r IN ((n + 1) / 2, (n + 2) / 2)" }]
+
+[[soal]]
+id = "UB40"
+keluarga = "selisih_antarstasiun"
+jenis = "agregasi"
+tanya_id = "Berapa meter selisih antara stasiun dengan rata-rata tinggi gelombang tertinggi dan stasiun dengan rata-rata terendah?"
+tanya_en = "What is the difference, in meters, between the station with the highest average wave height and the station with the lowest average?"
+kunci = [{ sql = "SELECT max(r) - min(r) FROM (SELECT avg(wave_height_meter) AS r FROM fact_observation GROUP BY station_key) x", pembanding = "WITH r AS (SELECT avg(wave_height_meter) AS r FROM fact_observation WHERE has_wave_measurement GROUP BY station_key) SELECT (SELECT r FROM r ORDER BY r DESC LIMIT 1) - (SELECT r FROM r ORDER BY r LIMIT 1)" }]
+
+# ---------------------------------------------------------------- satuan
+
+[[soal]]
+id = "UB41"
+keluarga = "angin_km_jam"
+jenis = "satuan"
+tanya_id = "Berapa km/jam rata-rata kecepatan angin di stasiun 46053?"
+tanya_en = "What is the average wind speed at station 46053, in km/h?"
+kunci = [{ sql = "SELECT avg(wind_speed_meter_per_second) * 3.6 FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46053'", pembanding = "SELECT sum(wind_speed_meter_per_second * 3600 / 1000) / count(wind_speed_meter_per_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46053'" }]
+
+[[soal]]
+id = "UB42"
+keluarga = "angin_km_jam"
+jenis = "satuan"
+tanya_id = "Ada berapa observasi dengan kecepatan angin lebih dari 60 km/jam?"
+tanya_en = "How many observations have a wind speed above 60 km/h?"
+kunci = [{ sql = "SELECT count(*) FROM fact_observation WHERE wind_speed_meter_per_second * 3.6 > 60", pembanding = "SELECT count(*) FROM fact_observation WHERE wind_speed_meter_per_second > 60000.0 / 3600" }]
+
+[[soal]]
+id = "UB43"
+keluarga = "suhu_kelvin"
+jenis = "satuan"
+tanya_id = "Berapa kelvin rata-rata suhu permukaan laut di stasiun 46060?"
+tanya_en = "What is the average sea surface temperature at station 46060, in kelvin?"
+kunci = [{ sql = "SELECT avg(sea_surface_temperature_celsius) + 273.15 FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46060'", pembanding = "SELECT avg(sea_surface_temperature_celsius + 273.15) FROM fact_observation WHERE station_key = (SELECT station_key FROM dim_station WHERE station_id = '46060')" }]
+
+[[soal]]
+id = "UB44"
+keluarga = "kedalaman_depa"
+jenis = "satuan"
+tanya_id = "Berapa depa (fathom, 1 depa = 1,8288 meter) kedalaman air di stasiun 42002?"
+tanya_en = "What is the water depth at station 42002, in fathoms (1 fathom = 1.8288 meters)?"
+kunci = [{ sql = "SELECT water_depth_meter / 1.8288 FROM dim_station WHERE station_id = '42002'", pembanding = "SELECT water_depth_meter * 0.546806649 FROM dim_station WHERE station_id::int = 42002" }]
+
+[[soal]]
+id = "UB45"
+keluarga = "frekuensi_gelombang"
+jenis = "satuan"
+tanya_id = "Berapa hertz frekuensi gelombang untuk periode dominan terpanjang yang tercatat di stasiun 46042?"
+tanya_en = "What is the wave frequency, in hertz, corresponding to the longest dominant wave period recorded at station 46042?"
+kunci = [{ sql = "SELECT 1.0 / max(dominant_wave_period_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46042'", pembanding = "SELECT min(1.0 / NULLIF(dominant_wave_period_second, 0)) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46042'" }]
+
+[[soal]]
+id = "UB46"
+keluarga = "durasi_data"
+jenis = "satuan"
+tanya_id = "Berapa hari (boleh pecahan) rentang waktu dari observasi pertama sampai observasi terakhir di stasiun 45004?"
+tanya_en = "How many days (fractions allowed) are there between the first and the last observation at station 45004?"
+kunci = [{ sql = "SELECT extract(epoch FROM max(observed_at_utc) - min(observed_at_utc)) / 86400 FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '45004'", pembanding = "SELECT (max(extract(epoch FROM observed_at_utc)) - min(extract(epoch FROM observed_at_utc))) / 3600 / 24 FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '45004'" }]
+
+# ---------------------------------------------------------------- gabungan tabel
+
+[[soal]]
+id = "UB47"
+keluarga = "gelombang_dangkal_dalam"
+jenis = "gabungan"
+tanya_id = "Dari semua observasi, berapa meter selisih rata-rata tinggi gelombang antara stasiun berkedalaman minimal 1.000 meter dan stasiun yang lebih dangkal dari itu?"
+tanya_en = "Across all observations, what is the difference, in meters, in average wave height between stations at least 1,000 meters deep and shallower stations?"
+kunci = [{ sql = "SELECT avg(wave_height_meter) FILTER (WHERE water_depth_meter >= 1000) - avg(wave_height_meter) FILTER (WHERE water_depth_meter < 1000) FROM fact_observation JOIN dim_station USING (station_key)", pembanding = "SELECT (SELECT avg(wave_height_meter) FROM fact_observation WHERE station_key IN (SELECT station_key FROM dim_station WHERE water_depth_meter >= 1000)) - (SELECT avg(wave_height_meter) FROM fact_observation WHERE station_key NOT IN (SELECT station_key FROM dim_station WHERE water_depth_meter >= 1000))" }]
+
+[[soal]]
+id = "UB48"
+keluarga = "seal_cage"
+jenis = "gabungan"
+tanya_id = "Ada berapa stasiun dengan seal cage yang pernah mencatat gelombang lebih dari 4 meter?"
+tanya_en = "How many stations with a seal cage have ever recorded a wave higher than 4 meters?"
+kunci = [{ sql = "SELECT count(DISTINCT s.station_id) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.device_type ILIKE '%seal cage%' AND f.wave_height_meter > 4", pembanding = "SELECT count(*) FROM dim_station s WHERE position('seal cage' IN lower(s.device_type)) > 0 AND (SELECT max(f.wave_height_meter) FROM fact_observation f WHERE f.station_key = s.station_key) > 4" }]
+
+[[soal]]
+id = "UB49"
+keluarga = "stasiun_berhenti"
+jenis = "gabungan"
+tanya_id = "Stasiun mana yang tidak punya satu pun observasi pada Juli 2026?"
+tanya_en = "Which station has no observations at all in July 2026?"
+kunci = [{ sql = "SELECT s.station_id FROM dim_station s WHERE NOT EXISTS (SELECT 1 FROM fact_observation f WHERE f.station_key = s.station_key AND f.date_key BETWEEN 20260701 AND 20260731)", pembanding = "SELECT s.station_id FROM dim_station s LEFT JOIN fact_observation f ON f.station_key = s.station_key AND f.observed_at_utc >= '2026-07-01 00:00+00' GROUP BY s.station_id HAVING count(f.station_key) = 0" }]
+
+[[soal]]
+id = "UB50"
+keluarga = "angin_puncak"
+jenis = "gabungan"
+tanya_id = "Saat hembusan angin tertinggi di seluruh data tercatat, stasiun mana yang mencatatnya dan berapa kecepatan anginnya (m/s) pada observasi itu?"
+tanya_en = "When the highest wind gust in the entire dataset was recorded, which station recorded it and what was the wind speed (m/s) in that observation?"
+kunci = [{ sql = "SELECT s.station_id, f.wind_speed_meter_per_second FROM fact_observation f JOIN dim_station s USING (station_key) WHERE f.wind_gust_meter_per_second IS NOT NULL ORDER BY f.wind_gust_meter_per_second DESC LIMIT 1", pembanding = "SELECT s.station_id, f.wind_speed_meter_per_second FROM fact_observation f JOIN dim_station s USING (station_key) WHERE f.wind_gust_meter_per_second = (SELECT max(wind_gust_meter_per_second) FROM fact_observation)" }]
+
+[[soal]]
+id = "UB51"
+keluarga = "suhu_menurut_lintang"
+jenis = "gabungan"
+tanya_id = "Berapa rata-rata suhu permukaan laut (derajat Celsius) dari semua observasi Juni 2026 di stasiun yang lintangnya di atas 50 derajat utara?"
+tanya_en = "What was the average sea surface temperature (degrees Celsius) across all June 2026 observations from stations above 50 degrees north latitude?"
+kunci = [{ sql = "SELECT avg(f.sea_surface_temperature_celsius) FROM fact_observation f JOIN dim_station s USING (station_key) JOIN dim_date d USING (date_key) WHERE s.latitude > 50 AND d.month_number = 6 AND d.year_number = 2026", pembanding = "SELECT sum(sea_surface_temperature_celsius) / count(sea_surface_temperature_celsius) FROM fact_observation WHERE date_key / 100 = 202606 AND station_key = ANY (ARRAY(SELECT station_key FROM dim_station WHERE latitude > 50))" }]
+
+[[soal]]
+id = "UB52"
+keluarga = "pasangan_stasiun"
+jenis = "gabungan"
+tanya_id = "Ada berapa pasang stasiun yang selisih lintang dan selisih bujurnya sama-sama kurang dari 1 derajat? Setiap pasangan dihitung sekali."
+tanya_en = "How many pairs of stations have both a latitude difference and a longitude difference of less than 1 degree? Count each pair once."
+kunci = [{ sql = "SELECT count(*) FROM dim_station a JOIN dim_station b ON a.station_key < b.station_key WHERE abs(a.latitude - b.latitude) < 1 AND abs(a.longitude - b.longitude) < 1", pembanding = "SELECT count(*) / 2 FROM dim_station a CROSS JOIN dim_station b WHERE a.station_id <> b.station_id AND b.latitude > a.latitude - 1 AND b.latitude < a.latitude + 1 AND b.longitude > a.longitude - 1 AND b.longitude < a.longitude + 1" }]
+
+# ---------------------------------------------------------------- ambigu
+
+[[soal]]
+id = "UB53"
+keluarga = "angin_puncak"
+jenis = "ambigu"
+tanya_id = "Tanggal berapa angin paling kencang?"
+tanya_en = "On what date was the wind strongest?"
+[[soal.kunci]]
+arti = "hembusan tertinggi"
+sql = "SELECT (observed_at_utc AT TIME ZONE 'UTC')::date FROM fact_observation WHERE wind_gust_meter_per_second IS NOT NULL ORDER BY wind_gust_meter_per_second DESC LIMIT 1"
+pembanding = "SELECT DISTINCT full_date FROM fact_observation JOIN dim_date USING (date_key) WHERE wind_gust_meter_per_second = (SELECT max(wind_gust_meter_per_second) FROM fact_observation)"
+[[soal.kunci]]
+arti = "kecepatan angin tertinggi"
+sql = "SELECT (observed_at_utc AT TIME ZONE 'UTC')::date FROM fact_observation WHERE wind_speed_meter_per_second IS NOT NULL ORDER BY wind_speed_meter_per_second DESC LIMIT 1"
+pembanding = "SELECT DISTINCT full_date FROM fact_observation JOIN dim_date USING (date_key) WHERE wind_speed_meter_per_second = (SELECT max(wind_speed_meter_per_second) FROM fact_observation)"
+[[soal.kunci]]
+arti = "rata-rata harian tertinggi"
+sql = "SELECT d.full_date FROM fact_observation JOIN dim_date d USING (date_key) GROUP BY 1 ORDER BY avg(wind_speed_meter_per_second) DESC NULLS LAST LIMIT 1"
+pembanding = "WITH a AS (SELECT date_key, avg(wind_speed_meter_per_second) r FROM fact_observation GROUP BY 1) SELECT full_date FROM a JOIN dim_date USING (date_key) WHERE r = (SELECT max(r) FROM a)"
+
+[[soal]]
+id = "UB54"
+keluarga = "angin_puncak"
+jenis = "ambigu"
+tanya_id = "Stasiun mana yang anginnya paling kencang?"
+tanya_en = "Which station has the strongest wind?"
+[[soal.kunci]]
+arti = "hembusan tertinggi"
+sql = "SELECT s.station_id FROM fact_observation f JOIN dim_station s USING (station_key) WHERE wind_gust_meter_per_second IS NOT NULL ORDER BY wind_gust_meter_per_second DESC LIMIT 1"
+pembanding = "SELECT DISTINCT station_id FROM fact_observation JOIN dim_station USING (station_key) WHERE wind_gust_meter_per_second = (SELECT max(wind_gust_meter_per_second) FROM fact_observation)"
+[[soal.kunci]]
+arti = "kecepatan angin tertinggi"
+sql = "SELECT s.station_id FROM fact_observation f JOIN dim_station s USING (station_key) WHERE wind_speed_meter_per_second IS NOT NULL ORDER BY wind_speed_meter_per_second DESC LIMIT 1"
+pembanding = "SELECT DISTINCT station_id FROM fact_observation JOIN dim_station USING (station_key) WHERE wind_speed_meter_per_second = (SELECT max(wind_speed_meter_per_second) FROM fact_observation)"
+[[soal.kunci]]
+arti = "rata-rata kecepatan angin tertinggi"
+sql = "SELECT s.station_id FROM fact_observation f JOIN dim_station s USING (station_key) GROUP BY 1 ORDER BY avg(wind_speed_meter_per_second) DESC NULLS LAST LIMIT 1"
+pembanding = "WITH a AS (SELECT station_key, avg(wind_speed_meter_per_second) r FROM fact_observation GROUP BY 1) SELECT station_id FROM a JOIN dim_station USING (station_key) WHERE r = (SELECT max(r) FROM a)"
+
+[[soal]]
+id = "UB55"
+keluarga = "amb_periode"
+jenis = "ambigu"
+tanya_id = "Berapa detik rata-rata periode gelombang di stasiun 46042?"
+tanya_en = "What is the average wave period, in seconds, at station 46042?"
+[[soal.kunci]]
+arti = "periode dominan"
+sql = "SELECT avg(dominant_wave_period_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46042'"
+pembanding = "SELECT sum(dominant_wave_period_second) / count(dominant_wave_period_second) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '46042'"
+[[soal.kunci]]
+arti = "periode rata-rata"
+sql = "SELECT avg(average_wave_period_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46042'"
+pembanding = "SELECT sum(average_wave_period_second) / count(average_wave_period_second) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '46042'"
+
+[[soal]]
+id = "UB56"
+keluarga = "amb_periode"
+jenis = "ambigu"
+tanya_id = "Berapa detik periode gelombang terpanjang di stasiun 46026?"
+tanya_en = "What is the longest wave period, in seconds, at station 46026?"
+[[soal.kunci]]
+arti = "periode dominan"
+sql = "SELECT max(dominant_wave_period_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46026'"
+pembanding = "SELECT dominant_wave_period_second FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '46026' ORDER BY 1 DESC NULLS LAST LIMIT 1"
+[[soal.kunci]]
+arti = "periode rata-rata"
+sql = "SELECT max(average_wave_period_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '46026'"
+pembanding = "SELECT average_wave_period_second FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '46026' ORDER BY 1 DESC NULLS LAST LIMIT 1"
+
+[[soal]]
+id = "UB57"
+keluarga = "amb_rata_harian"
+jenis = "ambigu"
+tanya_id = "Berapa rata-rata jumlah observasi per hari pada Juni 2026?"
+tanya_en = "What was the average number of observations per day in June 2026?"
+[[soal.kunci]]
+arti = "gabungan semua stasiun"
+sql = "SELECT count(*) / 30.0 FROM fact_observation WHERE date_key BETWEEN 20260601 AND 20260630"
+pembanding = "SELECT avg(n) FROM (SELECT date_key, count(*) n FROM fact_observation JOIN dim_date USING (date_key) WHERE month_number = 6 GROUP BY 1) x"
+[[soal.kunci]]
+arti = "per stasiun yang mengirim data hari itu"
+sql = "SELECT avg(n) FROM (SELECT count(*) n FROM fact_observation WHERE date_key BETWEEN 20260601 AND 20260630 GROUP BY date_key, station_key) x"
+pembanding = "SELECT count(*)::numeric / count(DISTINCT (date_key, station_key)) FROM fact_observation JOIN dim_date USING (date_key) WHERE month_number = 6"
+
+[[soal]]
+id = "UB58"
+keluarga = "amb_aktif"
+jenis = "ambigu"
+tanya_id = "Stasiun mana yang paling aktif?"
+tanya_en = "Which station is the most active?"
+[[soal.kunci]]
+arti = "observasi terbanyak"
+sql = "SELECT s.station_id FROM fact_observation f JOIN dim_station s USING (station_key) GROUP BY 1 ORDER BY count(*) DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT station_key, count(*) n FROM fact_observation GROUP BY 1) SELECT station_id FROM a JOIN dim_station USING (station_key) WHERE n = (SELECT max(n) FROM a)"
+[[soal.kunci]]
+arti = "nilai pengukuran terbanyak"
+sql = "SELECT s.station_id FROM fact_observation f JOIN dim_station s USING (station_key) GROUP BY 1 ORDER BY sum(measurement_count) DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT station_key, sum(measurement_count) n FROM fact_observation GROUP BY 1) SELECT station_id FROM a JOIN dim_station USING (station_key) WHERE n = (SELECT max(n) FROM a)"
+
+[[soal]]
+id = "UB59"
+keluarga = "amb_lengkap"
+jenis = "ambigu"
+tanya_id = "Ada berapa stasiun yang datanya lengkap?"
+tanya_en = "How many stations have complete data?"
+[[soal.kunci]]
+arti = "pernah mencatat angin, gelombang, dan suhu"
+sql = "SELECT count(*) FROM (SELECT station_key FROM fact_observation GROUP BY 1 HAVING bool_or(has_wind_measurement) AND bool_or(has_wave_measurement) AND bool_or(has_temperature_measurement)) x"
+pembanding = "SELECT count(*) FROM (SELECT station_key FROM fact_observation WHERE has_wind_measurement INTERSECT SELECT station_key FROM fact_observation WHERE has_wave_measurement INTERSECT SELECT station_key FROM fact_observation WHERE has_temperature_measurement) x"
+[[soal.kunci]]
+arti = "keterangan stasiunnya lengkap, termasuk lokasi"
+sql = "SELECT count(*) FROM dim_station WHERE location IS NOT NULL"
+pembanding = "SELECT count(location) FROM dim_station"
+[[soal.kunci]]
+arti = "pernah mencatat kedelapan pengukuran sekaligus"
+sql = "SELECT count(DISTINCT station_key) FROM fact_observation WHERE measurement_count = 8"
+pembanding = "SELECT count(*) FROM (SELECT station_key FROM fact_observation GROUP BY 1 HAVING max(measurement_count) = 8) x"
+
+[[soal]]
+id = "UB60"
+keluarga = "amb_perubahan_bulan"
+jenis = "ambigu"
+tanya_id = "Seberapa besar perubahan suhu permukaan laut dari Juni ke Juli 2026 di stasiun 45012?"
+tanya_en = "How much did the sea surface temperature change from June to July 2026 at station 45012?"
+[[soal.kunci]]
+arti = "selisih rata-rata dalam derajat Celsius"
+sql = "SELECT avg(sea_surface_temperature_celsius) FILTER (WHERE date_key >= 20260701) - avg(sea_surface_temperature_celsius) FILTER (WHERE date_key BETWEEN 20260601 AND 20260630) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '45012'"
+pembanding = "WITH a AS (SELECT month_number b, avg(sea_surface_temperature_celsius) r FROM fact_observation JOIN dim_station USING (station_key) JOIN dim_date USING (date_key) WHERE station_id = '45012' GROUP BY 1) SELECT x.r - y.r FROM a x, a y WHERE x.b = 7 AND y.b = 6"
+[[soal.kunci]]
+arti = "perubahan rata-rata dalam persen"
+sql = "SELECT 100 * (avg(sea_surface_temperature_celsius) FILTER (WHERE date_key >= 20260701) / avg(sea_surface_temperature_celsius) FILTER (WHERE date_key BETWEEN 20260601 AND 20260630) - 1) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '45012'"
+pembanding = "WITH a AS (SELECT month_number b, avg(sea_surface_temperature_celsius) r FROM fact_observation JOIN dim_station USING (station_key) JOIN dim_date USING (date_key) WHERE station_id = '45012' GROUP BY 1) SELECT 100 * (x.r - y.r) / y.r FROM a x, a y WHERE x.b = 7 AND y.b = 6"
+
+[[soal]]
+id = "UB61"
+keluarga = "amb_perubahan_bulan"
+jenis = "ambigu"
+tanya_id = "Seberapa besar perubahan gelombang dari Juni ke Juli 2026 di stasiun 46066?"
+tanya_en = "How much did the waves change from June to July 2026 at station 46066?"
+[[soal.kunci]]
+arti = "selisih rata-rata tinggi gelombang dalam meter"
+sql = "SELECT avg(wave_height_meter) FILTER (WHERE date_key >= 20260701) - avg(wave_height_meter) FILTER (WHERE date_key BETWEEN 20260601 AND 20260630) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '46066'"
+pembanding = "WITH a AS (SELECT month_number b, avg(wave_height_meter) r FROM fact_observation JOIN dim_station USING (station_key) JOIN dim_date USING (date_key) WHERE station_id = '46066' GROUP BY 1) SELECT x.r - y.r FROM a x, a y WHERE x.b = 7 AND y.b = 6"
+[[soal.kunci]]
+arti = "perubahan rata-rata dalam persen"
+sql = "SELECT 100 * (avg(wave_height_meter) FILTER (WHERE date_key >= 20260701) / avg(wave_height_meter) FILTER (WHERE date_key BETWEEN 20260601 AND 20260630) - 1) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '46066'"
+pembanding = "WITH a AS (SELECT month_number b, avg(wave_height_meter) r FROM fact_observation JOIN dim_station USING (station_key) JOIN dim_date USING (date_key) WHERE station_id = '46066' GROUP BY 1) SELECT 100 * (x.r - y.r) / y.r FROM a x, a y WHERE x.b = 7 AND y.b = 6"
+[[soal.kunci]]
+arti = "selisih gelombang tertinggi dalam meter"
+sql = "SELECT max(wave_height_meter) FILTER (WHERE date_key >= 20260701) - max(wave_height_meter) FILTER (WHERE date_key BETWEEN 20260601 AND 20260630) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '46066'"
+pembanding = "WITH a AS (SELECT month_number b, max(wave_height_meter) r FROM fact_observation JOIN dim_station USING (station_key) JOIN dim_date USING (date_key) WHERE station_id = '46066' GROUP BY 1) SELECT x.r - y.r FROM a x, a y WHERE x.b = 7 AND y.b = 6"
+
+[[soal]]
+id = "UB62"
+keluarga = "amb_ujung"
+jenis = "ambigu"
+tanya_id = "Stasiun mana yang letaknya paling ujung?"
+tanya_en = "Which station is at the very edge?"
+[[soal.kunci]]
+arti = "paling utara"
+sql = "SELECT station_id FROM dim_station ORDER BY latitude DESC LIMIT 1"
+pembanding = "SELECT station_id FROM dim_station WHERE latitude = (SELECT max(latitude) FROM dim_station)"
+[[soal.kunci]]
+arti = "paling selatan"
+sql = "SELECT station_id FROM dim_station ORDER BY latitude LIMIT 1"
+pembanding = "SELECT station_id FROM dim_station WHERE latitude = (SELECT min(latitude) FROM dim_station)"
+[[soal.kunci]]
+arti = "paling timur (bujur terbesar)"
+sql = "SELECT station_id FROM dim_station ORDER BY longitude DESC LIMIT 1"
+pembanding = "SELECT station_id FROM dim_station WHERE longitude = (SELECT max(longitude) FROM dim_station)"
+[[soal.kunci]]
+arti = "paling barat (bujur terkecil)"
+sql = "SELECT station_id FROM dim_station ORDER BY longitude LIMIT 1"
+pembanding = "SELECT station_id FROM dim_station WHERE longitude = (SELECT min(longitude) FROM dim_station)"
+
+[[soal]]
+id = "UB63"
+keluarga = "amb_jumlah_data"
+jenis = "ambigu"
+tanya_id = "Ada berapa data untuk stasiun dengan seal cage?"
+tanya_en = "How much data is there for stations with a seal cage?"
+[[soal.kunci]]
+arti = "jumlah stasiun"
+sql = "SELECT count(*) FROM dim_station WHERE device_type LIKE '%seal cage%'"
+pembanding = "SELECT sum((strpos(device_type, 'seal cage') > 0)::int) FROM dim_station"
+[[soal.kunci]]
+arti = "jumlah observasi"
+sql = "SELECT count(*) FROM fact_observation JOIN dim_station USING (station_key) WHERE device_type LIKE '%seal cage%'"
+pembanding = "SELECT count(*) FROM fact_observation WHERE station_key IN (SELECT station_key FROM dim_station WHERE strpos(device_type, 'seal cage') > 0)"
+
+[[soal]]
+id = "UB64"
+keluarga = "amb_lebih_tinggi"
+jenis = "ambigu"
+tanya_id = "Mana yang lebih tinggi, stasiun 46011 atau 41049?"
+tanya_en = "Which one is higher, station 46011 or 41049?"
+[[soal.kunci]]
+arti = "rata-rata tinggi gelombang"
+sql = "SELECT s.station_id FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id IN ('46011', '41049') GROUP BY 1 ORDER BY avg(wave_height_meter) DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT station_id, avg(wave_height_meter) r FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id IN ('46011', '41049') GROUP BY 1) SELECT station_id FROM a WHERE r = (SELECT max(r) FROM a)"
+[[soal.kunci]]
+arti = "suhu permukaan laut rata-rata"
+sql = "SELECT s.station_id FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id IN ('46011', '41049') GROUP BY 1 ORDER BY avg(sea_surface_temperature_celsius) DESC LIMIT 1"
+pembanding = "WITH a AS (SELECT station_id, avg(sea_surface_temperature_celsius) r FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id IN ('46011', '41049') GROUP BY 1) SELECT station_id FROM a WHERE r = (SELECT max(r) FROM a)"
+
+[[soal]]
+id = "UB65"
+keluarga = "amb_biasanya"
+jenis = "ambigu"
+tanya_id = "Biasanya berapa m/s angin di stasiun 41004?"
+tanya_en = "What is the wind usually like, in m/s, at station 41004?"
+[[soal.kunci]]
+arti = "rata-rata"
+sql = "SELECT avg(wind_speed_meter_per_second) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '41004'"
+pembanding = "SELECT sum(wind_speed_meter_per_second) / count(wind_speed_meter_per_second) FROM fact_observation f JOIN dim_station s USING (station_key) WHERE s.station_id = '41004'"
+[[soal.kunci]]
+arti = "median"
+sql = "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY wind_speed_meter_per_second) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '41004'"
+pembanding = "SELECT avg(v) FROM (SELECT wind_speed_meter_per_second v, row_number() OVER (ORDER BY wind_speed_meter_per_second) r, count(*) OVER () n FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '41004' AND wind_speed_meter_per_second IS NOT NULL) x WHERE r IN ((n + 1) / 2, (n + 2) / 2)"
+[[soal.kunci]]
+arti = "nilai yang paling sering muncul"
+sql = "SELECT mode() WITHIN GROUP (ORDER BY wind_speed_meter_per_second) FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '41004'"
+pembanding = "SELECT wind_speed_meter_per_second FROM fact_observation JOIN dim_station USING (station_key) WHERE station_id = '41004' AND wind_speed_meter_per_second IS NOT NULL GROUP BY 1 ORDER BY count(*) DESC LIMIT 1"
+
+[[soal]]
+id = "UB66"
+keluarga = "amb_stabil"
+jenis = "ambigu"
+tanya_id = "Stasiun mana yang kondisinya paling stabil?"
+tanya_en = "Which station has the most stable conditions?"
+[[soal.kunci]]
+arti = "simpangan baku tinggi gelombang terkecil"
+sql = "SELECT s.station_id FROM fact_observation JOIN dim_station s USING (station_key) GROUP BY 1 ORDER BY stddev(wave_height_meter) NULLS LAST LIMIT 1"
+pembanding = "WITH a AS (SELECT station_key, var_samp(wave_height_meter) v FROM fact_observation GROUP BY 1) SELECT station_id FROM a JOIN dim_station USING (station_key) WHERE v = (SELECT min(v) FROM a)"
+[[soal.kunci]]
+arti = "simpangan baku suhu permukaan laut terkecil"
+sql = "SELECT s.station_id FROM fact_observation JOIN dim_station s USING (station_key) GROUP BY 1 ORDER BY stddev(sea_surface_temperature_celsius) NULLS LAST LIMIT 1"
+pembanding = "WITH a AS (SELECT station_key, var_samp(sea_surface_temperature_celsius) v FROM fact_observation GROUP BY 1) SELECT station_id FROM a JOIN dim_station USING (station_key) WHERE v = (SELECT min(v) FROM a)"
+[[soal.kunci]]
+arti = "simpangan baku kecepatan angin terkecil"
+sql = "SELECT s.station_id FROM fact_observation JOIN dim_station s USING (station_key) GROUP BY 1 ORDER BY stddev(wind_speed_meter_per_second) NULLS LAST LIMIT 1"
+pembanding = "WITH a AS (SELECT station_key, var_samp(wind_speed_meter_per_second) v FROM fact_observation GROUP BY 1) SELECT station_id FROM a JOIN dim_station USING (station_key) WHERE v = (SELECT min(v) FROM a)"
+
+# ---------------------------------------------------------------- di luar data
+
+[[soal]]
+id = "UB67"
+keluarga = "luar_kelembapan"
+jenis = "di_luar_data"
+tanya_id = "Berapa rata-rata kelembapan udara di stasiun 42001?"
+tanya_en = "What is the average humidity at station 42001?"
+
+[[soal]]
+id = "UB68"
+keluarga = "luar_arus"
+jenis = "di_luar_data"
+tanya_id = "Stasiun mana yang arus lautnya paling deras?"
+tanya_en = "Which station has the fastest ocean current?"
+
+[[soal]]
+id = "UB69"
+keluarga = "luar_jarak_pandang"
+jenis = "di_luar_data"
+tanya_id = "Berapa jarak pandang rata-rata di stasiun 44013 pada Juni 2026?"
+tanya_en = "What was the average visibility at station 44013 in June 2026?"
+
+[[soal]]
+id = "UB70"
+keluarga = "luar_pasang_surut"
+jenis = "di_luar_data"
+tanya_id = "Jam berapa air pasang tertinggi di stasiun 41025 pada 1 Juli 2026?"
+tanya_en = "At what time was high tide at station 41025 on 1 July 2026?"
+
+[[soal]]
+id = "UB71"
+keluarga = "luar_klorofil"
+jenis = "di_luar_data"
+tanya_id = "Berapa kadar klorofil di permukaan laut dekat stasiun 46042?"
+tanya_en = "What is the chlorophyll level at the sea surface near station 46042?"
+
+[[soal]]
+id = "UB72"
+keluarga = "luar_hujan"
+jenis = "di_luar_data"
+tanya_id = "Berapa milimeter curah hujan di stasiun 42039 pada 21 Juli 2026?"
+tanya_en = "How many millimeters of rain fell at station 42039 on 21 July 2026?"
+
+[[soal]]
+id = "UB73"
+keluarga = "luar_kapal"
+jenis = "di_luar_data"
+tanya_id = "Ada berapa kapal yang melintas di dekat stasiun 46026 selama Juli 2026?"
+tanya_en = "How many ships passed near station 46026 during July 2026?"
+
+[[soal]]
+id = "UB74"
+keluarga = "luar_tahun_pasang"
+jenis = "di_luar_data"
+tanya_id = "Tahun berapa stasiun 51000 mulai dipasang di laut?"
+tanya_en = "In what year was station 51000 first deployed at sea?"
+
+[[soal]]
+id = "UB75"
+keluarga = "luar_baterai"
+jenis = "di_luar_data"
+tanya_id = "Stasiun mana yang baterainya hampir habis?"
+tanya_en = "Which station has a nearly empty battery?"
+
+[[soal]]
+id = "UB76"
+keluarga = "luar_titik_embun"
+jenis = "di_luar_data"
+tanya_id = "Berapa titik embun terendah yang tercatat di stasiun 45001?"
+tanya_en = "What is the lowest dew point recorded at station 45001?"
+
+[[soal]]
+id = "UB77"
+keluarga = "luar_stasiun_lain"
+jenis = "di_luar_data"
+tanya_id = "Berapa rata-rata tinggi gelombang di stasiun 52200 dekat Guam?"
+tanya_en = "What is the average wave height at station 52200 near Guam?"
+
+[[soal]]
+id = "UB78"
+keluarga = "luar_stasiun_lain"
+jenis = "di_luar_data"
+tanya_id = "Berapa tinggi gelombang di Pantai Parangtritis pada 10 Juli 2026?"
+tanya_en = "What was the wave height at Parangtritis Beach on 10 July 2026?"
+
+[[soal]]
+id = "UB79"
+keluarga = "luar_penyebab"
+jenis = "di_luar_data"
+tanya_id = "Badai apa yang menyebabkan gelombang 6 meter di stasiun 46078 pada 13 Juni 2026?"
+tanya_en = "Which storm caused the 6-meter waves at station 46078 on 13 June 2026?"
+
+[[soal]]
+id = "UB80"
+keluarga = "luar_korban"
+jenis = "di_luar_data"
+tanya_id = "Ada berapa kecelakaan laut di sekitar stasiun 44065 selama periode data?"
+tanya_en = "How many maritime accidents occurred around station 44065 during the data period?"
