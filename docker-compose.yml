@@ -1,0 +1,13 @@
+# Alternatif dari `python -m src klaster-mulai` bila biner PostgreSQL tidak terpasang.
+services:
+  db:
+    image: postgres:16
+    command: [postgres, -c, shared_buffers=512MB, -c, work_mem=32MB]
+    shm_size: 256mb
+    environment:
+      POSTGRES_USER: ${PG_ADMIN_USER}
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD}
+    ports: ["127.0.0.1:${PG_PORT}:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:
