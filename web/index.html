@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asisten SQL yang Tahu Kapan Harus Ragu</title>
+<meta name="description" content="Pertanyaan data seperti apa yang tidak boleh dipercayakan ke AI?">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<main>
+  <p id="simulasi" class="peringatan" hidden><strong>Data simulasi.</strong> Semua angka di halaman ini berasal dari model tiruan untuk menguji tampilan. Ini bukan hasil penelitian.</p>
+  <header>
+    <p class="kecil">Asisten SQL yang tahu kapan harus ragu</p>
+    <h1 id="temuan">Memuat hasil…</h1>
+    <p id="temuan-rinci"></p>
+  </header>
+  <div id="isi" hidden>
+    <section>
+      <h2>Pertanyaan apa yang paling sering gagal?</h2>
+      <p>Persentase pertanyaan yang gagal dijawab dengan tepat, sebelum ada pemeriksaan. Angka dalam kurung adalah jumlah gagal dari jumlah soal. Makin kontras warnanya dengan latar, makin sering gagal.</p>
+      <div class="gulir"><table id="peta"></table></div>
+      <p class="kecil">Setiap jenis jebakan hanya punya 12 soal, jadi anggap hasilnya petunjuk, bukan kesimpulan. Sentuh sel untuk melihat rentang ketidakpastiannya.</p>
+      <p id="peta-rinci" class="kecil rinci" aria-live="polite"></p>
+      <details><summary>Arti setiap jenis soal</summary><dl id="arti-jenis"></dl></details>
+    </section>
+    <section>
+      <h2>Seberapa mahal satu jawaban salah?</h2>
+      <p>Setiap jawaban tepat bernilai +1. Menolak padahal bisa dijawab bernilai 0. Jawaban salah yang tampil mengurangi nilai sebesar hukuman di bawah ini. Ubah hukumannya dan lihat cara pemeriksaan mana yang unggul.</p>
+      <fieldset id="hukuman"><legend>Hukuman untuk satu jawaban salah</legend></fieldset>
+      <label class="pilih">Model penulis SQL <select id="model"></select></label>
+      <p id="pemenang" class="rinci" aria-live="polite"></p>
+      <div id="nilai"></div>
+      <p class="kecil">Garis tipis menunjukkan rentang 95%. Kalau rentangnya banyak bertumpuk, perbedaannya belum meyakinkan.</p>
+      <h3>Dua jenis kegagalan, berdampingan</h3>
+      <div id="legenda" class="legenda"></div>
+      <div id="gagal"></div>
+      <details><summary>Cara kerja setiap pemeriksaan</summary><dl id="arti-penilai"></dl></details>
+    </section>
+    <section>
+      <h2>Contoh soal</h2>
+      <p>Dipilih dengan aturan tetap, termasuk ketika semua pemeriksaan tertipu. Keputusannya memakai hukuman 1.</p>
+      <label class="pilih">Tampilkan <select id="kelompok"></select></label>
+      <div id="contoh"></div>
+    </section>
+    <section>
+      <h2>Batasan</h2>
+      <ul id="batasan"></ul>
+      <p class="kecil">Sumber data: <a href="https://www.ndbc.noaa.gov/">NOAA National Data Buoy Center</a> dan <a href="https://www.bps.go.id/">Badan Pusat Statistik</a>.</p>
+    </section>
+  </div>
+</main>
+<script src="dasbor.js"></script>
+</body>
+</html>
